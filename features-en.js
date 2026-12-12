@@ -808,7 +808,7 @@ var FEATURES_EN = {
       {
         title: 'Inside the Image Editor',
         nav: 'Image Editor',
-        lead: 'Any capture — or any image from the clipboard or a file — opens in the Image Editor, a page of the dashboard.',
+        lead: 'Any capture — or any image from the clipboard or a file — opens in the Image Editor: a page of the dashboard, or a maximized window of its own.',
         images: [{
           src: 'screenshots/shot-image-editor.webp',
           srcDark: 'screenshots/shot-image-editor-dark.webp',
@@ -846,7 +846,7 @@ var FEATURES_EN = {
         images: [{
           src: 'screenshots/shot-pop-shot-settings.webp',
           srcDark: 'screenshots/shot-pop-shot-settings-dark.webp',
-          alt: 'The Screenshot settings card: save mode, filename prefix with a live example, include capture type in filename, countdown, watermark format and font size, segment scroll speed, and Save Settings.',
+          alt: 'The Screenshot settings card: save mode, filename prefix with a live example, include capture type in filename, where ✂ Edit opens (Dashboard page or Maximized window), countdown, watermark format and font size, segment scroll speed, and Save Settings.',
           caption: 'The Screenshot card in the Settings tab.'
         }],
         points: [

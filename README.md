@@ -167,7 +167,7 @@ the state of a healthy install, turned on for the tab it last played on:
 | Last run card (top of Record & Play) | `popup/run/last-run.js` → `_render`, from the stored `lastRun` | nothing — the card stays `hidden`, as if no scenario had ever been played. The demo shows a `✓ Passed` run of the selected scenario |
 | Action list rows | `popup/record/preview.js` → `createActionListItem` | (demo.js builds them itself) — rows must use the real two-line `.value-main` / `.value-sub` markup: a named step reads by its name with its selector in `.value-target` under it, a password step carries `.secret-mark` 🔒, every row ends in the `+` insert gap (`.ins-gap`, shown on hover), and rows a Condition guards nest under it (`sw-in-block`, `--sw-depth`, `--sw-color`), or the list no longer matches the real one |
 | Export Code card | `popup/export/code-card.js` → takes Manage Scenarios' scenario | `-- Select scenario --` and all five format buttons disabled |
-| Settings › Screenshot + Notifications | `popup/settings.js` → `loadScreenshotSettings` / `loadNotificationSetting` | no save mode picked, an empty prefix, blank speed boxes, the countdown off and every notification off — instead of the defaults a fresh install shows (countdown on at 3 s, all four notification groups on) |
+| Settings › Screenshot + Notifications | `popup/settings.js` → `loadScreenshotSettings` / `loadNotificationSetting` | no save mode picked, an empty prefix, no *Open ✂ Edit in* picked, blank speed boxes, the countdown off and every notification off — instead of the defaults a fresh install shows (countdown on at 3 s, all four notification groups on) |
 | Highlight › other pages picker | `popup/highlight.js` | the `Loading…` placeholder instead of `— Other pages —` and the pages that have highlights |
 | Tools › DB Test Session status line | `popup/init.js` → `initDbStatus` | the line stays `hidden` |
 | Schedule start URL | `popup/run/time-picker.js` → `prefillScheduleUrl` | an empty field instead of this tab's address |
@@ -250,7 +250,7 @@ at the toolbar popup's 480×600. It takes `popup-demo.html?tab=…&theme=…` at
 pair: identical, or how much differs and where. The real | demo | diff strips go to `PARITY_OUT` (a temp folder by
 default); Record & Play light is copied to `screenshots/shot-parity.png`.
 
-Last run (2026-12-12, 1.0.35 — `f0717b5` plus the extension's uncommitted working tree): **8 of 10 pairs identical**; Record & Play differs in one 12×10 box (13×10 dark), the ↩ Undo button. 1.0.35's popup changes — the 📊 dashboard button, Now Playing's ▶ Go on / ⤼ Step / ⏸ Pause, the Export Code rows, 📱 All sizes — needed nothing in `demo.js` / `demo.css`. (1.0.34 made a saved scenario's row numbers buttons — ▶ Play from / up to / only — and `demo.js` §5 builds them the same way, or the dark numbers differ.)
+Last run (2026-12-12, 1.0.35 as zipped for the Store — `0e23297`): **8 of 10 pairs identical**; Record & Play differs in one 12×10 box (13×10 dark), the ↩ Undo button. 1.0.35's popup changes — the 📊 dashboard button, Now Playing's ▶ Go on / ⤼ Step / ⏸ Pause, the Export Code rows, 📱 All sizes — needed nothing in `demo.js` / `demo.css`; Settings › Screenshot's *Open ✂ Edit in* (`0e23297`) is ticked on *Dashboard page* in `demo.js` §8c, as a fresh install shows it (below the first 600px, so the check doesn't see it). (1.0.34 made a saved scenario's row numbers buttons — ▶ Play from / up to / only — and `demo.js` §5 builds them the same way, or the dark numbers differ.)
 
 | Allowed difference | Why |
 |---|---|
@@ -273,7 +273,7 @@ EXT_REPO="D:/path/to/Pocket QA" node capture-shots.mjs   # default ../01-extensi
 ```
 
 Shoot the build that is on the Store, not whatever the extension repo has checked out: `git -C "../01-extension" archive <commit>`
-into an empty folder and point `EXT_REPO` at it (1.0.34 = `f563479`, the build zipped in `03-store/releases`; 1.0.30 was `4fb11ce`). The 1.0.35 shots were taken before it was zipped, from `f0717b5` plus the uncommitted working tree (`git ls-files -co --exclude-standard`): take them again if the zipped build differs.
+into an empty folder and point `EXT_REPO` at it (1.0.35 = `0e23297`, the build zipped in `03-store/releases`; 1.0.34 was `f563479`, 1.0.30 `4fb11ce`). Every shot was taken again from `0e23297` once 1.0.35 was zipped.
 
 It loads the unpacked extension in Edge or Chromium through the extension repo's own CDP driver
 (`tools/lib/cdp-browser.mjs`, the one its e2e tests run on — branded Chrome ignores `--load-extension`), opens the

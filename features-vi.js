@@ -726,7 +726,7 @@ var FEATURES_VI = {
       {
         title: 'Bên trong Image Editor',
         nav: 'Image Editor',
-        lead: 'Mọi ảnh chụp — hoặc ảnh bất kỳ từ clipboard hay file — mở trong Image Editor, một trang của dashboard.',
+        lead: 'Mọi ảnh chụp — hoặc ảnh bất kỳ từ clipboard hay file — mở trong Image Editor: một trang của dashboard, hoặc một cửa sổ riêng phóng to.',
         images: [{
           alt: 'Image Editor đang mở một ảnh chụp dashboard mẫu, có khung chữ nhật và mũi tên chú thích, bảng Stamp mở bên phải với các tuỳ chọn watermark thời gian.',
           caption: 'Một khung chữ nhật, một mũi tên và bảng Stamp.'
@@ -758,7 +758,7 @@ var FEATURES_VI = {
         nav: 'Cài đặt',
         lead: 'Ảnh lưu vào đâu và đặt tên ra sao — chỉnh một lần trong tab Settings.',
         images: [{
-          alt: 'Thẻ Screenshot settings: chế độ lưu, tiền tố tên file với ví dụ trực tiếp, thêm kiểu chụp vào tên file, đếm ngược, định dạng và cỡ chữ watermark, tốc độ cuộn segment, và nút Save Settings.',
+          alt: 'Thẻ Screenshot settings: chế độ lưu, tiền tố tên file với ví dụ trực tiếp, thêm kiểu chụp vào tên file, nơi mở ✂ Edit (trang Dashboard hoặc cửa sổ phóng to), đếm ngược, định dạng và cỡ chữ watermark, tốc độ cuộn segment, và nút Save Settings.',
           caption: 'Thẻ Screenshot trong tab Settings.'
         }],
         points: [
