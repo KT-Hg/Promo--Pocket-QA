@@ -18,26 +18,29 @@ Hotkeys for recording and for every kind of capture, all changeable.
 00:00:18.700 --> 00:00:28.016
 How captures are saved: straight away or ask first, a file name prefix, a countdown, and a watermark with the URL and the time.
 
-00:00:28.033 --> 00:00:34.267
+00:00:28.033 --> 00:00:35.826
+And where ✂ Edit opens a capture: on the dashboard page, or in a maximized window of its own that closes once you save.
+
+00:00:35.833 --> 00:00:42.067
 Notifications by category, plus import, export, and a full backup and restore.
 
-00:00:35.300 --> 00:00:38.100
+00:00:43.100 --> 00:00:45.900
 And a dark theme, just one click away.
 
-00:00:38.533 --> 00:00:45.767
+00:00:46.333 --> 00:00:53.567
 And for the whole picture, the dashboard button in the status bar opens everything Pocket QA keeps, on one full page.
 
-00:00:45.767 --> 00:00:52.726
+00:00:53.600 --> 00:01:00.559
 The Overview starts with the last run and where it stopped, then the suite's health: every scenario's last twenty runs.
 
-00:00:53.200 --> 00:01:03.132
+00:01:01.000 --> 00:01:10.932
 On the left: scenarios, runs, schedules, captures, highlights, variables, and the tools from earlier, each on a page of its own.
 
-00:01:03.133 --> 00:01:08.955
+00:01:10.933 --> 00:01:16.755
 And Ctrl K searches all of it: scenarios, captures, highlights and requests.
 
-00:01:09.500 --> 00:01:19.264
+00:01:17.333 --> 00:01:27.098
 From one recording, we now have a test that checks its own results, runs against a data table and exports to code, plus tools for APIs and databases.
 
-00:01:19.264 --> 00:01:20.966
+00:01:27.098 --> 00:01:28.799
 All of it right in your browser.

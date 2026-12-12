@@ -15,35 +15,35 @@ Mở tab Tools, phần Export Code, rồi chọn Buy a book.
 00:00:13.233 --> 00:00:17.777
 Selenium Python: một script chạy được ngay, hoặc một bài test pytest.
 
-00:00:18.000 --> 00:00:22.893
+00:00:18.033 --> 00:00:22.927
 Mỗi bước thành một khối mã có chú thích tên bước, kèm mọi cách định vị phần tử, thử lần lượt.
 
-00:00:22.893 --> 00:00:26.473
+00:00:22.927 --> 00:00:26.506
 Biến, Condition và Read DOM đều được chuyển thành mã tương ứng.
 
-00:00:28.500 --> 00:00:32.251
+00:00:28.533 --> 00:00:32.285
 Tab Settings đặt URL bắt đầu, trình duyệt và chế độ chạy ẩn.
 
-00:00:32.251 --> 00:00:33.793
+00:00:32.285 --> 00:00:33.826
 Mã được cập nhật ngay.
 
-00:00:34.733 --> 00:00:37.329
+00:00:34.767 --> 00:00:37.362
 Copy, hoặc Download để lưu thành tệp.
 
-00:00:42.067 --> 00:00:50.261
+00:00:42.133 --> 00:00:50.328
 Ngoài ra còn Playwright Test, Robot Framework, Selenium Java cho TestNG, và một JavaScript bookmarklet chạy được mà không cần extension.
 
-00:00:59.100 --> 00:01:01.311
+00:00:58.700 --> 00:01:00.911
 Không phải bước nào cũng xuất được nguyên vẹn.
 
-00:01:01.311 --> 00:01:08.082
+00:01:00.911 --> 00:01:07.682
 Tab Actions đánh dấu từng bước: OK là xuất được, Verify là nên kiểm tra lại bằng tay, còn Skip là không xuất được.
 
-00:01:10.800 --> 00:01:16.318
+00:01:10.367 --> 00:01:15.884
 Ví dụ, bookmarklet không tải tệp lên được: trong Update profile, bước tải ảnh bị đánh dấu Skip.
 
-00:01:16.318 --> 00:01:20.937
+00:01:15.884 --> 00:01:20.504
 Bấm vào nó để thấy dòng chú thích để lại trong mã, không bước nào mất đi lặng lẽ.
 
-00:01:25.933 --> 00:01:29.361
+00:01:25.533 --> 00:01:28.961
 Tiếp theo là một công cụ cho lúc bạn đọc tài liệu: Highlight.
