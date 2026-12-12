@@ -21,29 +21,29 @@ Mỗi bước thành một khối mã có chú thích tên bước, kèm mọi c
 00:00:22.893 --> 00:00:26.473
 Biến, Condition và Read DOM đều được chuyển thành mã tương ứng.
 
-00:00:28.533 --> 00:00:32.285
+00:00:28.500 --> 00:00:32.251
 Tab Settings đặt URL bắt đầu, trình duyệt và chế độ chạy ẩn.
 
-00:00:32.285 --> 00:00:33.826
+00:00:32.251 --> 00:00:33.793
 Mã được cập nhật ngay.
 
-00:00:34.767 --> 00:00:37.362
+00:00:34.733 --> 00:00:37.329
 Copy, hoặc Download để lưu thành tệp.
 
-00:00:42.133 --> 00:00:50.328
+00:00:42.067 --> 00:00:50.261
 Ngoài ra còn Playwright Test, Robot Framework, Selenium Java cho TestNG, và một JavaScript bookmarklet chạy được mà không cần extension.
 
-00:00:59.133 --> 00:01:01.345
+00:00:59.100 --> 00:01:01.311
 Không phải bước nào cũng xuất được nguyên vẹn.
 
-00:01:01.345 --> 00:01:08.115
+00:01:01.311 --> 00:01:08.082
 Tab Actions đánh dấu từng bước: OK là xuất được, Verify là nên kiểm tra lại bằng tay, còn Skip là không xuất được.
 
-00:01:10.867 --> 00:01:16.384
+00:01:10.800 --> 00:01:16.318
 Ví dụ, bookmarklet không tải tệp lên được: trong Update profile, bước tải ảnh bị đánh dấu Skip.
 
-00:01:16.384 --> 00:01:21.004
+00:01:16.318 --> 00:01:20.937
 Bấm vào nó để thấy dòng chú thích để lại trong mã, không bước nào mất đi lặng lẽ.
 
-00:01:25.967 --> 00:01:29.394
+00:01:25.933 --> 00:01:29.361
 Tiếp theo là một công cụ cho lúc bạn đọc tài liệu: Highlight.

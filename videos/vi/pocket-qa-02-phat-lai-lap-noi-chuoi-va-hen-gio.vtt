@@ -18,7 +18,7 @@ Kịch bản chạy ngay trên trang.
 00:00:14.222 --> 00:00:18.416
 Bảng nhỏ ở góc cho biết đang chạy tới bước nào, và luôn có sẵn nút Stop.
 
-00:00:19.700 --> 00:00:24.567
+00:00:19.667 --> 00:00:24.543
 Biểu tượng trên thanh công cụ cũng đếm theo, nên bạn vẫn theo dõi được khi popup đang đóng.
 
 00:00:24.567 --> 00:00:25.344
@@ -33,56 +33,74 @@ Muốn chạy nhiều lần?
 00:00:32.448 --> 00:00:35.667
 Đặt số vòng ở ô Loop, kèm khoảng nghỉ giữa các vòng.
 
-00:00:36.967 --> 00:00:38.397
+00:00:36.933 --> 00:00:38.364
 Chỉ cần chạy một đoạn?
 
-00:00:38.397 --> 00:00:43.618
+00:00:38.364 --> 00:00:43.584
 Bấm vào số của một bước: chạy từ bước đó, chạy tới bước đó, hoặc chỉ riêng bước đó.
 
-00:00:43.767 --> 00:00:49.356
+00:00:43.767 --> 00:00:45.497
+Muốn dừng lại xem giữa chừng?
+
+00:00:45.497 --> 00:00:49.894
+Trong cùng menu đó, chọn ● Pause before: một chấm đỏ đánh dấu bước sẽ dừng.
+
+00:00:54.033 --> 00:00:56.928
+Bấm Play, và kịch bản dừng ngay trước bước đó.
+
+00:00:56.928 --> 00:01:00.367
+Bảng nhỏ chuyển màu vàng, với hai nút Go on và Step.
+
+00:01:00.367 --> 00:01:03.974
+Step chạy đúng một bước rồi dừng tiếp, ở đây là thêm sách vào giỏ.
+
+00:01:03.974 --> 00:01:06.000
+Go on chạy hết phần còn lại.
+
+00:01:20.033 --> 00:01:25.623
 Còn Run as cho kịch bản chạy như trên điện thoại hay trên mạng chậm, ví dụ iPhone 14 với mạng 3G.
 
-00:00:51.100 --> 00:00:53.369
+00:01:27.333 --> 00:01:29.602
 Hoặc nối nhiều kịch bản thành một lượt chạy.
 
-00:00:53.369 --> 00:00:58.689
+00:01:29.602 --> 00:01:34.923
 Mình đã chuẩn bị thêm kịch bản Update profile, có tải ảnh đại diện lên và chọn trong một dropdown.
 
-00:01:01.967 --> 00:01:03.334
+00:01:38.233 --> 00:01:39.601
 Bấm Start Sequence.
 
-00:01:03.334 --> 00:01:07.439
+00:01:39.601 --> 00:01:43.706
 Hai kịch bản chạy nối tiếp nhau, và popup cho biết đang ở kịch bản nào.
 
-00:01:13.867 --> 00:01:17.575
+00:01:50.067 --> 00:01:53.775
 Hộp chọn tệp hay dropdown gốc của trình duyệt cũng không làm nó dừng lại.
 
-00:01:18.500 --> 00:01:23.014
+00:01:54.667 --> 00:01:59.180
 Xong cả hai: ảnh đại diện đã được tải lên, và danh mục yêu thích đã được chọn.
 
-00:01:23.233 --> 00:01:24.724
+00:01:59.433 --> 00:02:00.924
 Cuối cùng là hẹn giờ.
 
-00:01:24.724 --> 00:01:27.520
+00:02:00.924 --> 00:02:03.720
 Chọn kịch bản, giờ chạy và trang bắt đầu.
 
-00:01:38.600 --> 00:01:42.044
+00:02:14.633 --> 00:02:18.077
 Bật Repeat daily để nó chạy mỗi ngày, rồi bấm Add.
 
-00:01:45.033 --> 00:01:47.026
+00:02:21.100 --> 00:02:23.093
 Giờ thì chờ tới giờ hẹn.
 
-00:01:49.633 --> 00:01:53.719
+00:02:25.700 --> 00:02:29.785
 Đến giờ, Pocket QA tự mở trang trong một tab mới và chạy kịch bản.
 
-00:01:53.719 --> 00:01:55.607
+00:02:29.785 --> 00:02:31.674
 Không ai phải bấm gì cả.
 
-00:02:00.900 --> 00:02:02.344
+00:02:36.567 --> 00:02:38.011
 Phát lại thì dễ rồi.
 
-00:02:02.344 --> 00:02:04.762
+00:02:38.011 --> 00:02:40.429
 Nhưng làm sao biết kết quả có đúng hay không?
 
-00:02:04.762 --> 00:02:06.389
+00:02:40.429 --> 00:02:42.055
 Đó là phần tiếp theo.

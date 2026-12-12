@@ -185,7 +185,7 @@ var FEATURES_EN = {
     facts: [['5', 'ways to run'], ['Daily', 'scheduling'], ['Retry · Skip · Stop', 'when a step fails']],
     tab: 'tabRecord',
     tabLabel: 'Record & Play tab',
-    video: { file: 'pocket-qa-02-play-it-back-loops-sequences-schedules', title: 'Play it back: loops, sequences, schedules', length: '2:08' },
+    video: { file: 'pocket-qa-02-play-it-back-loops-sequences-schedules', title: 'Play it back: loops, sequences, schedules', length: '2:43' },
     points: [
       'Play once, loop N times with a delay between loops, or build a <b>Sequence</b> where each scenario gets its own delay.',
       'Schedule a scenario for a set time — once, or <b>Repeat daily</b> — and it starts on its own in the background.',
@@ -346,7 +346,7 @@ var FEATURES_EN = {
     facts: [['12', 'check types'], ['4', 'verdicts'], ['5 s', 'an Assert waits for the page']],
     tab: 'tabRecord',
     tabLabel: 'Record & Play tab',
-    video: { file: 'pocket-qa-03-assertions-verdicts-and-bug-reports', title: 'Assertions, verdicts and bug reports', length: '2:35' },
+    video: { file: 'pocket-qa-03-assertions-verdicts-and-bug-reports', title: 'Assertions, verdicts and bug reports', length: '2:34' },
     points: [
       '<b>Assert (Expect)</b> checks what the page should show — an element, a text, a value, the URL, a class or an attribute: 12 checks in all.',
       'Asserts are waited for: checked every 250 ms for up to 5 seconds, so a page still loading isn’t a failure.',
@@ -675,7 +675,7 @@ var FEATURES_EN = {
     facts: [['6', 'kinds of capture'], ['10', 'capture & record hotkeys'], ['3 · 5 · 10 s', 'countdown']],
     tab: 'tabCapture',
     tabLabel: 'Capture tab',
-    video: { file: 'pocket-qa-06-screenshots-and-image-tools', title: 'Screenshots and image tools', length: '1:49' },
+    video: { file: 'pocket-qa-06-screenshots-and-image-tools', title: 'Screenshots and image tools', length: '2:24' },
     points: [
       'Visible, Full Page, Scroll (Down / Across), Segment (Down / Across), Element and Window capture.',
       'Every mode has a <b>Edit</b> twin that opens the image editor right after the shot.',
@@ -981,7 +981,7 @@ var FEATURES_EN = {
     facts: [['4', 'technique families'], ['4', 'export formats'], ['VI / EN', 'interface']],
     tab: 'tabData',
     tabLabel: 'Tools tab',
-    video: { file: 'pocket-qa-09-sql-test-case-designer', title: 'SQL Test Case Designer', length: '1:22' },
+    video: { file: 'pocket-qa-09-sql-test-case-designer', title: 'SQL Test Case Designer', length: '1:24' },
     points: [
       'Parses <code>SELECT</code> (joins, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>UNION</code>, CTEs, <code>CASE</code>) plus <code>INSERT</code>, <code>UPDATE</code> and <code>DELETE</code>.',
       'EP/BVA cases straight from the query’s conditions, with boundary steps that follow the inferred type.',
@@ -1373,7 +1373,7 @@ var FEATURES_EN = {
     facts: [['10', 'rebindable hotkeys'], ['4', 'notification categories'], ['1 file', 'full backup']],
     tab: 'tabSettings',
     tabLabel: 'Settings tab',
-    video: { file: 'pocket-qa-12-hotkeys-backup-and-settings', title: 'Hotkeys, backup and settings', length: '0:51' },
+    video: { file: 'pocket-qa-12-hotkeys-backup-and-settings', title: 'Hotkeys, backup and settings', length: '1:22' },
     points: [
       'Every hotkey can be rebound, and the bindings sync across your Chrome profile.',
       'Import and export scenarios or whole folders as JSON; back up and restore all data in one file.',

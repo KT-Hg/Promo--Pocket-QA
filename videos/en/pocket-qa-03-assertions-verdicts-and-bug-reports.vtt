@@ -27,59 +27,59 @@ Name the step and add it to the scenario.
 00:00:38.533 --> 00:00:40.601
 Now run the scenario again.
 
-00:00:52.667 --> 00:00:53.451
+00:00:52.267 --> 00:00:53.051
 Passed.
 
-00:00:53.451 --> 00:00:58.333
+00:00:53.051 --> 00:00:57.933
 This time Pocket QA didn't just get through the steps: it proved the order went through.
 
-00:00:58.333 --> 00:01:05.248
+00:00:57.933 --> 00:01:04.848
 Now suppose the developers ship an update: the order confirmation changes, and Place order becomes Confirm order.
 
-00:01:05.833 --> 00:01:07.180
+00:01:05.433 --> 00:01:06.780
 Run it once more.
 
-00:01:23.933 --> 00:01:27.214
+00:01:22.633 --> 00:01:25.914
 The run can't find Place order, so it stops and asks.
 
-00:01:27.214 --> 00:01:32.606
+00:01:25.914 --> 00:01:31.306
 No need to start over: click Pick it, point at the new button on the page, and choose This run only.
 
-00:01:32.606 --> 00:01:34.259
+00:01:31.306 --> 00:01:32.959
 The step plays again on it.
 
-00:01:43.733 --> 00:01:44.512
+00:01:42.133 --> 00:01:42.912
 Failed.
 
-00:01:44.512 --> 00:01:50.451
+00:01:42.912 --> 00:01:48.851
 The verdict names the failing step: it expected confirmed, but the page says payment pending.
 
-00:01:50.451 --> 00:01:53.426
+00:01:48.851 --> 00:01:51.826
 The toolbar badge turns into a red cross too.
 
-00:01:53.433 --> 00:01:57.624
+00:01:51.833 --> 00:01:56.024
 The dots under the verdict are the scenario's run history, one per run.
 
-00:01:57.624 --> 00:02:04.167
+00:01:56.024 --> 00:02:02.567
 When a test keeps failing after it passed, or fails now and then with the same steps, the card says so.
 
-00:02:04.167 --> 00:02:10.373
+00:02:02.567 --> 00:02:08.773
 Every run ends with one of four verdicts: Passed, Failed, Test broken when the test itself is at fault,
 
-00:02:10.373 --> 00:02:13.916
+00:02:08.773 --> 00:02:12.316
 like a missing element, and Stopped when you halt it.
 
-00:02:13.933 --> 00:02:15.213
+00:02:12.333 --> 00:02:13.613
 Click Bug report.
 
-00:02:15.213 --> 00:02:22.920
+00:02:13.613 --> 00:02:21.320
 Pocket QA drafts a Markdown report with the URL, the browser, the steps to reproduce, and a screenshot of the failure.
 
-00:02:22.933 --> 00:02:26.055
+00:02:21.333 --> 00:02:24.455
 Typed values and passwords stay hidden by default.
 
-00:02:26.055 --> 00:02:29.600
+00:02:24.455 --> 00:02:28.000
 Copy it, paste it into your issue tracker, and you're done.
 
-00:02:29.600 --> 00:02:33.567
+00:02:28.000 --> 00:02:31.967
 Next, we'll make the scenario smarter with variables and logic.

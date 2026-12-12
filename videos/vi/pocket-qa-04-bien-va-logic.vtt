@@ -12,71 +12,71 @@ Kịch bản ghi sẵn lúc nào cũng gõ cùng một cái tên, cùng một đ
 00:00:08.640 --> 00:00:10.612
 Biến sẽ giúp nó linh hoạt hơn.
 
-00:00:10.867 --> 00:00:14.143
+00:00:10.900 --> 00:00:14.176
 Bảng biến nằm ở tab Tools, dùng chung cho mọi kịch bản.
 
-00:00:14.143 --> 00:00:18.193
+00:00:14.176 --> 00:00:18.226
 Thêm biến customer, kiểu Static, giá trị là Anna Tran.
 
-00:00:20.033 --> 00:00:24.747
+00:00:20.133 --> 00:00:24.847
 Thêm biến houseNo kiểu Random: ba chữ số, mỗi lần chạy ra một số khác.
 
-00:00:30.067 --> 00:00:38.336
+00:00:30.133 --> 00:00:38.402
 Kiểu Random còn sinh được dữ liệu test trông như thật: email, số điện thoại, họ tên, một ngày hay UUID, mỗi lần chạy một giá trị mới.
 
-00:00:41.933 --> 00:00:47.249
+00:00:42.033 --> 00:00:47.349
 Ngoài ra còn kiểu Pick, chọn ngẫu nhiên trong một danh sách, và Fallback, thử lần lượt từng giá trị.
 
-00:00:48.400 --> 00:00:49.671
+00:00:48.500 --> 00:00:49.771
 Quay lại kịch bản.
 
-00:00:49.671 --> 00:00:54.688
+00:00:49.771 --> 00:00:54.788
 Sửa bước điền họ tên thành ${customer}, và địa chỉ thành ${houseNo} Lake Road.
 
-00:01:06.267 --> 00:01:07.705
+00:01:06.433 --> 00:01:07.871
 Tiếp theo là Read DOM.
 
-00:01:07.705 --> 00:01:12.323
+00:01:07.871 --> 00:01:12.490
 Bước này đọc số đơn hàng ngay trên trang trong lúc chạy, và lưu vào biến orderId.
 
-00:01:12.800 --> 00:01:17.255
+00:01:13.000 --> 00:01:17.455
 Chép lại dòng chữ trên trang, và đặt ${orderId} vào đúng phần cần giữ.
 
-00:01:22.833 --> 00:01:28.044
+00:01:23.167 --> 00:01:28.377
 Rồi dùng lại nó: mở trang My orders, và kiểm tra đơn hàng vừa đọc được có nằm trong danh sách.
 
-00:01:46.667 --> 00:01:48.361
+00:01:46.767 --> 00:01:48.461
 Cuối cùng là Condition.
 
-00:01:48.361 --> 00:01:50.800
+00:01:48.461 --> 00:01:50.900
 Đã đăng nhập rồi thì không cần đăng nhập lại.
 
-00:01:50.800 --> 00:01:53.329
+00:01:50.900 --> 00:01:53.429
 Chèn một Condition ngay sau bước sắp xếp sách.
 
-00:01:54.367 --> 00:01:57.322
+00:01:54.467 --> 00:01:57.422
 Điều kiện là ô chào hỏi còn hiện chữ Not signed in.
 
-00:01:57.322 --> 00:01:59.484
+00:01:57.422 --> 00:01:59.584
 Khi đúng, nó chạy các bước đăng nhập.
 
-00:01:59.484 --> 00:02:01.966
+00:01:59.584 --> 00:02:02.066
 Khi sai, các bước đó được bỏ qua.
 
-00:02:12.400 --> 00:02:13.193
+00:02:12.333 --> 00:02:13.126
 Chạy thử.
 
-00:02:13.193 --> 00:02:18.565
+00:02:13.126 --> 00:02:18.499
 Trang đã đăng nhập nên phần đăng nhập được bỏ qua, họ tên lấy từ biến, còn số nhà là ngẫu nhiên.
 
-00:02:25.567 --> 00:02:28.189
+00:02:25.533 --> 00:02:28.155
 Đơn hàng vừa đặt được tìm thấy trong My orders.
 
-00:02:28.189 --> 00:02:28.793
+00:02:28.155 --> 00:02:28.759
 Passed.
 
-00:02:32.333 --> 00:02:36.913
+00:02:32.267 --> 00:02:36.847
 Biến còn mở ra một khả năng lớn hơn: chạy cùng một kịch bản với cả một bảng dữ liệu.
 
-00:02:36.913 --> 00:02:38.540
+00:02:36.847 --> 00:02:38.473
 Đó là phần tiếp theo.

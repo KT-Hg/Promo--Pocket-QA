@@ -18,17 +18,17 @@ Choose yellow.
 00:00:16.133 --> 00:00:19.971
 Mark the important part in green, and add a note for the team.
 
-00:00:32.933 --> 00:00:35.148
+00:00:33.033 --> 00:00:35.248
 Hover a highlight to read its note.
 
-00:00:37.100 --> 00:00:42.407
+00:00:37.233 --> 00:00:42.540
 The Highlight tab lists them all, counted per page, with search and colour filters.
 
-00:00:46.067 --> 00:00:50.565
+00:00:46.167 --> 00:00:50.665
 Reload the page and they're all still there, even on content that loads late.
 
-00:00:50.567 --> 00:00:57.151
+00:00:50.700 --> 00:00:57.285
 URL patterns let pages with the same layout share one set, and Export saves everything as JSON.
 
-00:00:57.800 --> 00:01:01.774
+00:00:57.900 --> 00:01:01.874
 From here on, we move to the data tools, starting with SQL.

@@ -15,17 +15,29 @@ Allow on all tabs bật Pocket QA trên mọi trang, để bạn khỏi phải b
 00:00:14.300 --> 00:00:17.995
 Phím tắt cho việc ghi và cho từng kiểu chụp, bạn đổi được tuỳ ý.
 
-00:00:18.700 --> 00:00:25.192
+00:00:18.733 --> 00:00:25.226
 Cách lưu ảnh: lưu ngay hay hỏi trước, tiền tố tên tệp, đếm ngược, và watermark ghi URL kèm thời gian.
 
 00:00:28.033 --> 00:00:33.108
 Thông báo theo từng nhóm, và phần nhập, xuất, sao lưu, khôi phục toàn bộ dữ liệu.
 
-00:00:35.267 --> 00:00:37.880
+00:00:35.300 --> 00:00:37.914
 Và giao diện tối, chỉ với một cú nhấp.
 
-00:00:38.500 --> 00:00:46.786
+00:00:38.567 --> 00:00:44.494
+Còn khi cần nhìn toàn cảnh, nút dashboard trên thanh trạng thái mở mọi thứ Pocket QA lưu giữ trên một trang đầy đủ.
+
+00:00:45.800 --> 00:00:53.200
+Trang Overview mở đầu bằng lần chạy gần nhất và chỗ nó dừng, rồi tới sức khoẻ của cả bộ test: hai mươi lần chạy gần nhất của từng kịch bản.
+
+00:00:53.200 --> 00:01:00.779
+Bên trái là kịch bản, lần chạy, lịch hẹn, ảnh chụp, highlight, biến, và các công cụ lúc nãy, mỗi thứ một trang.
+
+00:01:03.167 --> 00:01:07.936
+Và Ctrl K tìm trong tất cả: kịch bản, ảnh chụp, highlight và request.
+
+00:01:09.533 --> 00:01:17.819
 Từ một lần ghi, mình đã có một bài test biết tự kiểm tra kết quả, chạy với cả bảng dữ liệu và xuất ra mã, cùng các công cụ cho API và database.
 
-00:00:46.786 --> 00:00:49.120
+00:01:17.819 --> 00:01:20.154
 Tất cả nằm gọn trong trình duyệt của bạn.

@@ -15,10 +15,10 @@ Click Play, and let Pocket QA do the rest.
 00:00:12.567 --> 00:00:14.185
 It plays right on the page.
 
-00:00:14.185 --> 00:00:19.672
+00:00:14.185 --> 00:00:19.667
 The little panel in the corner shows the current step, with a Stop button always at hand.
 
-00:00:19.700 --> 00:00:24.236
+00:00:19.667 --> 00:00:24.203
 The toolbar badge counts along too, so you can follow the run with the popup closed.
 
 00:00:24.567 --> 00:00:25.264
@@ -33,56 +33,74 @@ Need it more than once?
 00:00:32.480 --> 00:00:35.638
 Set a loop count, with a pause between rounds.
 
-00:00:36.967 --> 00:00:38.129
+00:00:36.933 --> 00:00:38.096
 Only need part of it?
 
-00:00:38.129 --> 00:00:42.872
+00:00:38.096 --> 00:00:42.838
 Click a step's number: play from it, up to it, or just that one step.
 
-00:00:43.767 --> 00:00:50.550
+00:00:43.767 --> 00:00:45.434
+Want to stop and look halfway?
+
+00:00:45.434 --> 00:00:50.336
+In the same menu, pick ● Pause before: a red dot marks the step.
+
+00:00:54.033 --> 00:00:57.047
+Click Play, and the run waits right before that step.
+
+00:00:57.047 --> 00:01:00.164
+The panel turns amber, with Go on and Step.
+
+00:01:00.367 --> 00:01:05.392
+Step plays just that one step, here adding the book to the cart, then waits again.
+
+00:01:05.392 --> 00:01:07.013
+Go on plays the rest.
+
+00:01:20.033 --> 00:01:26.816
 And Run as plays it like a phone, or on a slow network: an iPhone 14 on 3G, for example.
 
-00:00:51.100 --> 00:00:53.507
+00:01:27.333 --> 00:01:29.741
 Or chain several scenarios into one run.
 
-00:00:53.507 --> 00:00:59.492
+00:01:29.741 --> 00:01:35.725
 I've prepared a second one, Update profile, which uploads an avatar and picks from a dropdown.
 
-00:01:01.967 --> 00:01:03.322
+00:01:38.233 --> 00:01:39.589
 Start the sequence.
 
-00:01:03.322 --> 00:01:07.754
+00:01:39.589 --> 00:01:44.021
 The two scenarios run back to back, and the popup shows which one is playing.
 
-00:01:13.867 --> 00:01:17.222
+00:01:50.067 --> 00:01:53.422
 File pickers and native dropdowns don't stop it either.
 
-00:01:18.500 --> 00:01:23.233
+00:01:54.667 --> 00:01:59.401
 Both are done: the avatar is uploaded, and the favourite category is set.
 
-00:01:23.233 --> 00:01:24.736
+00:01:59.433 --> 00:02:00.936
 Finally, schedules.
 
-00:01:24.736 --> 00:01:27.887
+00:02:00.936 --> 00:02:04.087
 Pick the scenario, a time and a start page.
 
-00:01:38.600 --> 00:01:41.954
+00:02:14.633 --> 00:02:17.987
 Tick Repeat daily to run it every day, then click Add.
 
-00:01:45.033 --> 00:01:47.124
+00:02:21.100 --> 00:02:23.190
 Now we wait for the scheduled time.
 
-00:01:49.633 --> 00:01:55.291
+00:02:25.700 --> 00:02:31.357
 Right on time, Pocket QA opens the start page in a new tab and runs the scenario.
 
-00:01:55.291 --> 00:01:57.229
+00:02:31.357 --> 00:02:33.296
 Nobody has to click a thing.
 
-00:02:00.900 --> 00:02:02.243
+00:02:36.567 --> 00:02:37.910
 Playing back is easy.
 
-00:02:02.243 --> 00:02:04.022
+00:02:37.910 --> 00:02:39.688
 But how do we know the result is right?
 
-00:02:04.022 --> 00:02:05.363
+00:02:39.688 --> 00:02:41.029
 That comes next.

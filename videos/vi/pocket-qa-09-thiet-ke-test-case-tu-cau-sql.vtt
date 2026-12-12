@@ -12,44 +12,44 @@ Phía sau danh sách sách của Demo Books là một câu truy vấn SQL.
 00:00:08.393 --> 00:00:12.364
 SQL Test Case Designer biến chính câu đó thành danh sách test case.
 
-00:00:12.433 --> 00:00:14.099
+00:00:12.467 --> 00:00:14.132
 Mở nó từ tab Tools.
 
-00:00:16.833 --> 00:00:20.200
-Công cụ chạy trong một tab riêng, đủ rộng cho các bảng.
+00:00:16.867 --> 00:00:21.348
+Nó mở trong dashboard của Pocket QA, một trang riêng đủ rộng cho các bảng.
 
-00:00:20.200 --> 00:00:21.704
+00:00:22.300 --> 00:00:23.804
 Dán câu truy vấn vào.
 
-00:00:21.704 --> 00:00:25.761
+00:00:23.804 --> 00:00:27.861
 Cú pháp MySQL, PostgreSQL hay SQL Server đều được.
 
-00:00:26.233 --> 00:00:27.461
+00:00:28.300 --> 00:00:29.527
 Bấm Analyze.
 
-00:00:27.461 --> 00:00:31.160
+00:00:29.527 --> 00:00:33.227
 Mọi thứ chạy ngay trong trình duyệt, không gửi dữ liệu đi đâu cả.
 
-00:00:31.167 --> 00:00:36.259
+00:00:33.267 --> 00:00:38.359
 Kết quả là một danh sách test case có đánh số, mức ưu tiên, kỹ thuật kiểm thử và dữ liệu mẫu:
 
-00:00:36.259 --> 00:00:40.277
+00:00:38.359 --> 00:00:42.377
 phân vùng tương đương, giá trị biên, bảng quyết định, NULL và JOIN.
 
-00:00:41.333 --> 00:00:45.645
+00:00:43.400 --> 00:00:47.711
 Chọn một ca để xem điều kiện, giá trị được dùng, và kết quả mong đợi.
 
-00:00:51.667 --> 00:00:57.285
+00:00:53.800 --> 00:00:59.419
 Tab Schema cho thấy các bảng và cột mà công cụ suy ra từ câu truy vấn, kèm khoá chính và khoá ngoại.
 
-00:00:58.033 --> 00:01:03.695
+00:01:00.133 --> 00:01:05.795
 Bấm Diagram để xem dạng sơ đồ: mỗi bảng là một hộp, còn đường nối là phép JOIN giữa hai bảng.
 
-00:01:03.933 --> 00:01:08.748
+00:01:06.067 --> 00:01:10.882
 Kéo các hộp để sắp xếp lại, cuộn chuột để phóng to, và bấm Fit để thấy toàn bộ.
 
-00:01:11.833 --> 00:01:16.349
+00:01:13.867 --> 00:01:18.383
 Rồi xuất ra CSV hoặc JSON, để đưa vào công cụ quản lý test của bạn.
 
-00:01:16.500 --> 00:01:20.897
+00:01:18.533 --> 00:01:22.930
 Phần tiếp theo vẫn là database, nhưng lần này là dữ liệu thật trong lúc kiểm thử.

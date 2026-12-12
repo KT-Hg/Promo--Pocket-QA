@@ -21,44 +21,56 @@ Blue buttons save straight away; the dashed ones open the shot in the editor fir
 00:00:24.233 --> 00:00:29.975
 Capture the visible area, with a three-second countdown in case you need to open a menu first.
 
-00:00:31.000 --> 00:00:33.429
+00:00:30.833 --> 00:00:33.262
 The editor opens in a window of its own.
 
-00:00:33.429 --> 00:00:39.002
+00:00:33.262 --> 00:00:38.836
 Box the problem, add an arrow and a numbered step, and blur anything private.
 
-00:00:44.633 --> 00:00:45.430
+00:00:44.533 --> 00:00:45.330
 Save it.
 
-00:00:45.430 --> 00:00:49.925
+00:00:45.330 --> 00:00:49.825
 The file name carries a prefix and the time, so it's easy to find later.
 
-00:00:50.900 --> 00:00:55.713
+00:00:50.667 --> 00:00:55.480
 Every capture is copied to the clipboard as well, ready to paste into a bug report.
 
-00:00:55.713 --> 00:00:59.586
+00:00:55.480 --> 00:00:59.352
 And the Capture tab keeps the latest ones under Recent captures.
 
-00:00:59.600 --> 00:01:00.878
+00:00:59.367 --> 00:01:00.644
 Need just one element?
 
-00:01:00.878 --> 00:01:03.245
+00:01:00.644 --> 00:01:03.011
 Click Pick, then choose it on the page.
 
-00:01:07.533 --> 00:01:14.713
+00:01:10.500 --> 00:01:11.634
+And on a phone?
+
+00:01:11.634 --> 00:01:17.688
+📱 All sizes captures the whole page at four widths: two phones, a tablet and a desktop.
+
+00:01:30.533 --> 00:01:32.913
+They come side by side on one sheet.
+
+00:01:32.913 --> 00:01:41.631
+On both phones the page is wider than the screen and scrolls sideways, so those two get a red frame, with a box round the part that sticks out.
+
+00:01:43.067 --> 00:01:50.247
 And Image Diff compares two screenshots and paints the pixels that differ in magenta, which is handy for visual checks.
 
-00:01:18.233 --> 00:01:24.433
+00:01:53.733 --> 00:01:59.933
 Between the two versions, a price and a button have changed, and Image Diff shows exactly where.
 
-00:01:24.433 --> 00:01:31.556
+00:01:59.967 --> 00:02:07.090
 There are four ways to look at it: the changes in pink, a line you drag between the two, a blink, or side by side.
 
-00:01:32.667 --> 00:01:37.380
+00:02:08.000 --> 00:02:12.713
 Click Save result to download the comparison, and open it to see it up close.
 
-00:01:37.400 --> 00:01:44.543
+00:02:12.733 --> 00:02:19.877
 The pixels that differ are painted magenta: the price of Mountain Roads, and the Add to cart button that now says Sold out.
 
-00:01:44.567 --> 00:01:47.620
+00:02:20.067 --> 00:02:23.120
 Next, we'll turn the scenario into real test code.
