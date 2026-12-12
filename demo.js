@@ -511,6 +511,7 @@
     check('saveModeAuto', true);
     val('screenshotPrefix', 'screenshot');
     check('screenshotTypeInName', true);
+    check('editorOpenInDashboard', true); // editorOpenIn absent → the dashboard page
     var hint = $('screenshotNameHint');
     if (hint) hint.textContent = 'Format: screenshot_full_2026-01-31_09-45-00.png (type tag: _full, _elem, _window, _scrollV…)';
     [['segScrollSpeedV', 2], ['segScrollSpeedH', 2], ['watermarkFontSize', 13]].forEach(function (s) {
