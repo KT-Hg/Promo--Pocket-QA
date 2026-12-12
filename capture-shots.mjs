@@ -20,7 +20,7 @@
  * Exit:   0 = all saved, 1 = no browser / extension / Pillow, or a shot failed.
  */
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
@@ -219,7 +219,7 @@ const stopRun = async ({ send }) => { await send({ type: 'STOP_PLAYBACK' }); awa
 const SHOTS = [
   {
     name: 'sql-diagram',
-    page: 'sqltest.html',
+    page: 'sqltest.html?embed=1',
     size: [1100, 700],   // the dialog is 86vh: 700 makes it a whole 602px, no half-covered last row
     setup: `
       await until(() => $('#btnAnalyze') && $('#sqlInput').value, 'the page to start');
@@ -248,7 +248,7 @@ const SHOTS = [
   {
     // Compare mode on the first example (the report query): the age range moved, the country filter went
     name: 'sql-compare',
-    page: 'sqltest.html',
+    page: 'sqltest.html?embed=1',
     size: [1600, 900],
     setup: `
       await until(() => $('#btnAnalyze') && $('#sqlInput').value, 'the page to start');
@@ -268,7 +268,7 @@ const SHOTS = [
   {
     // The "Compound WHERE" example: its coverage card, with the decision table's mode and the per-clause numbers
     name: 'sql-coverage',
-    page: 'sqltest.html',
+    page: 'sqltest.html?embed=1',
     size: [1600, 900],
     setup: `
       await until(() => $('#btnAnalyze') && $('#sqlInput').value, 'the page to start');
@@ -288,7 +288,7 @@ const SHOTS = [
     // The SQL designer's whole workspace (tool-base): the first example analysed, its query in the rail, the case
     // list, and one case open in the inspector with the rows it needs
     name: 'sql-workspace',
-    page: 'sqltest.html',
+    page: 'sqltest.html?embed=1',
     size: [1440, 830],
     setup: `
       await until(() => $('#btnAnalyze') && $('#sqlInput').value, 'the page to start');
@@ -307,7 +307,7 @@ const SHOTS = [
     // Test sessions & rollback (dbtest.html): a session still recording, its changes newest first, a DELETE and an
     // UPDATE opened to their before / after, one change already undone; three older sessions in the rail
     name: 'db-manager',
-    page: 'dbtest.html',
+    page: 'dbtest.html?embed=1',
     size: [1360, 930],
     seed: ({ set }) => set(dbSessions()),
     setup: `
@@ -323,7 +323,7 @@ const SHOTS = [
   {
     // DB Test Session's manager page: its Settings dialog (the parts held back by TABLE_COPIES stay hidden, as shipped)
     name: 'db-settings',
-    page: 'dbtest.html',
+    page: 'dbtest.html?embed=1',
     size: [1100, 900],
     setup: `
       await until(() => $('#btnSettings') && $('#btnSettings').textContent.trim(), 'the page to start');   // its i18n painted: the module's handlers are on
@@ -688,7 +688,7 @@ const SHOTS = [
     // question is the extension's own panel.preview(), called the way dbtools/capture-sql.js confirmRisks calls it
     // for `DELETE FROM orders` (no WHERE) — there is no Adminer here to type it into
     name: 'db-risk',
-    page: 'dbtest.html',
+    page: 'dbtest.html?embed=1',
     size: [900, 640],
     setup: `
       await until(() => $('#btnSettings') && $('#btnSettings').textContent.trim(), 'the page to start');
@@ -712,7 +712,7 @@ const SHOTS = [
   {
     // API Tests: "Get order" sent — the Headers tab, then the verdict, status, time, size and the URL as sent
     name: 'api-send',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 900],
     api: true,
     seed: ({ set }) => set({ apiCasesState: API_STATE }),
@@ -733,7 +733,7 @@ const SHOTS = [
   {
     // "List paid orders" sent with its Checks tab open: two checks hold, one does not — a Failed verdict and its reason
     name: 'api-checks',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 900],
     api: true,
     seed: ({ set }) => set({ apiCasesState: { ...API_STATE, caseId: 'orders' } }),
@@ -755,7 +755,7 @@ const SHOTS = [
   {
     // Manage → the Environments dialog: Dev in use, its variables, and the Tools tab's under them (Dev's email wins)
     name: 'api-env',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 900],
     seed: async ({ send, set }) => {
       await send(vars({ email: 'demo@shop.test', locale: 'en-US' }));
@@ -773,7 +773,7 @@ const SHOTS = [
   {
     // ▶ Run folder: it asks first, since "Cancel order" is a DELETE — the question names the host
     name: 'api-ask',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 900],
     seed: ({ set }) => set({ apiCasesState: API_STATE }),
     setup: `
@@ -788,7 +788,7 @@ const SHOTS = [
   {
     // The Shop folder after ▶ Run folder (Send on the question): ✓ ✗ ⚠ per request, the tally on the run bar
     name: 'api-run',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 760],
     api: true,
     seed: ({ set }) => set({ apiCasesState: API_STATE }),
@@ -807,7 +807,7 @@ const SHOTS = [
   {
     // Import → a Postman collection read and previewed: where its requests go, what is left out or changed
     name: 'api-import',
-    page: 'apitest.html',
+    page: 'apitest.html?embed=1',
     size: [1400, 900],
     seed: ({ set }) => set({ apiCasesState: API_STATE }),
     setup: `
@@ -968,6 +968,176 @@ const SHOTS = [
       await wait(400);
       return mark($('#randomModal').firstElementChild);
     `
+  },
+  // ── 1.0.35 ────────────────────────────────────────────────────────────────────────────────────────────────
+  {
+    // ⏸ A run waiting before a step: "● Pause before #4" from the row-number menu (storage.local.breakpoints,
+    // bg/playback/breakpoints.js). Now Playing says so, with ▶ Go on, ⤼ Step and ■ Stop; the red dot marks #4
+    name: 'pop-pause',
+    page: 'popup.html',
+    size: [480, 1200],
+    seed: async ({ scenario, set, send, web }) => {
+      const id = await scenario('Checkout with coupon', [
+        { type: 'input', ...css('#email'), value: 'qa@shop.test', label: 'Email' },
+        { type: 'input', ...css('#coupon'), value: 'SPRING25', label: 'Coupon' },
+        click('#apply', 'Apply'),
+        { type: 'assert', conditionType: 'textContains', ...css('#toast'), expectedValue: 'coupon expired', label: 'Check the toast' },
+        click('#place-order', 'Place order')
+      ]);
+      await set({ lastSelectedScenario: id, breakpoints: { [id]: [3] } });
+      await web.bringToFront();
+      await send({ type: 'START_PLAYBACK_SCENARIO', scenarioId: id });
+      for (let t = 0; t < 15_000; t += 250) {
+        if ((await send({ type: 'GET_EXTENSION_STATUS' }))?.run?.counter === 'paused before #4') return;
+        await sleep(250);
+      }
+      throw new Error('the run never waited before #4');
+    },
+    cleanup: stopRun,
+    setup: `
+      await themed('#toggleTheme', THEME);
+      tab('tabRecord');
+      await until(() => $('#nowPlayingGoOn').getClientRects().length, 'Now Playing, waiting');
+      if (!$('#actions').getClientRects().length) $('#preview').click();
+      await until(() => document.querySelectorAll('#actions > li.action').length >= 5, 'the action list');
+      $('#actions').style.maxHeight = 'none';
+      await wait(800);
+      return ['.sticky-header', mark($('#actions'))];
+    `
+  },
+  {
+    // The dashboard's Overview (dashboard.html): scenarios in two folders with two weeks of runs, kept as
+    // shared/run-history.js keeps them (two weeks cannot be waited for), the checkout failing since yesterday, just
+    // after a DB test session that changed rows and was never rolled back; schedules, captures, highlights. The
+    // checkout's last run is a real one, played here
+    name: 'dash-overview',
+    page: 'dashboard.html#/overview',
+    size: [1280, 860],
+    seed: async ({ send, set, scenario, play, web, webTabId, extPage, base }) => {
+      await extPage.evaluate(`import('/shared/recent-captures.js').then(m => m.clearRecent())`);
+      const folders = {};
+      for (const name of ['Smoke', 'Regression']) folders[name] = (await send({ type: 'CREATE_FOLDER', name })).id;
+      const ids = {};
+      for (const [name, folder] of [['Log in', 'Smoke'], ['Search the catalogue', 'Smoke'], ['Refund an order', 'Regression'], ['Profile update', 'Regression']]) {
+        ids[name] = await scenario(name, [click('#go')]);
+        await send({ type: 'MOVE_TO_FOLDER', scenarioId: ids[name], folderId: folders[folder] });
+      }
+      await send(vars({ email: 'qa@shop.test', coupon: 'SPRING25', role: 'admin' }));
+      const checkout = await scenario('Checkout with coupon', [
+        { type: 'input', ...css('#email'), value: '${email}', label: 'Email' },
+        { type: 'input', ...css('#coupon'), value: '${coupon}', label: 'Coupon' },
+        click('#apply', 'Apply'),
+        { type: 'assert', conditionType: 'textContains', ...css('#toast'), expectedValue: 'Saved', label: 'Check the toast' }
+      ]);
+      await send({ type: 'MOVE_TO_FOLDER', scenarioId: checkout, folderId: folders.Regression });
+      await set({ lastSelectedScenario: checkout });
+      for (const [id, time, label] of [[ids['Log in'], '07:30', 'Before stand-up'], [checkout, '22:00', 'Nightly']]) {
+        await send({ type: 'SAVE_SCHEDULE', schedule: { id: 'sch_' + time.replace(':', ''), scenarioId: id, time, label, repeat: true, enabled: true } });
+      }
+      await play(checkout);   // fails, as Apply always does: the real last run, and its entry in the history
+      for (const type of ['TAKE_SCREENSHOT', 'TAKE_SCREENSHOT_FULL']) { await send({ type, tabId: webTabId }); await sleep(1200); }
+      const { runHistory = {} } = JSON.parse(await extPage.evaluate(`chrome.storage.local.get('runHistory').then(JSON.stringify)`));
+      const real = runHistory[checkout].at(-1);
+      // The 14 days before it, oldest first, at the same hour each day (UTC). The checkout's nightly run fails from
+      // yesterday's on, with the reason today's real run gave; Profile update was never run
+      const now = Date.now(), H = 3600_000, D = 24 * H, day0 = now - (now % D);
+      // …and today's, once its hour has passed (k = 14)
+      const daily = (hour, fn) => Array.from({ length: 15 }, (_, k) => day0 - (14 - k) * D + hour * H)
+        .map((at, k) => at < now - 10 * 60_000 && fn(at, k)).filter(Boolean);
+      const run = (at, how, status, first) => ({ how, startedAt: at, endedAt: at + 18_000, status, checks: 1, fp: real.fp, ...(first && { first }) });
+      Object.assign(runHistory, {
+        [ids['Log in']]: daily(0.5, (at, k) => run(at, 'schedule', k === 4 ? 'broken' : 'passed',
+          k === 4 && { index: 0, kind: 'broken', label: 'Go', reason: 'Element not found: #go' })),
+        [ids['Search the catalogue']]: daily(3, (at, k) => k % 2 && run(at, 'play', k === 3 || k === 9 ? 'failed' : 'passed',
+          (k === 3 || k === 9) && { index: 0, kind: 'assert', label: 'Go', reason: 'Expected 12 results, got 11' })),
+        [ids['Refund an order']]: daily(7, (at, k) => k % 3 === 0 && run(at, 'play', k === 6 ? 'stopped' : 'passed')),
+        [checkout]: [...daily(15, (at, k) => k >= 13 ? run(at, 'schedule', 'failed', real.first) : run(at, 'schedule', 'passed')), real]
+      });
+      await set({ runHistory });
+      // A test session on the shop's database, two hours before that first failed night, its changes never rolled back
+      const firstFail = day0 - D + 15 * H, iso = t => new Date(t).toISOString();
+      const { dbtoolsSessions } = dbSessions();
+      const s = dbtoolsSessions.ts_checkout;
+      Object.assign(s, { startedAt: iso(firstFail - 3 * H), closedAt: iso(firstFail - 2 * H) });
+      s.changes.forEach((c, i) => { c.at = iso(firstFail - 3 * H + (i + 1) * 6 * 60_000); });
+      await set({ dbtoolsSessions,
+        hl_v1: { [base + '/page']: [['yellow', 'Orders over $50 ship free.'], ['green', 'Returns are accepted within 30 days'], ['pink', 'expires at midnight']]
+          .map(([color, text], i) => ({ id: 'h' + i, text, color, note: '', createdAt: now - i * H, srcUrl: base + '/page' })) } });
+    },
+    setup: `
+      await themed('#themeBtn', THEME);
+      await until(() => document.querySelector('#view h1')?.textContent === 'Overview' && document.querySelector('.kpi'), 'the Overview');
+      await wait(1200);   // the charts draw in
+      return 'body';
+    `
+  },
+  {
+    // A CSV run's HTML report (popup/csv/result-report.js): five customers on the sample page, a real run, the file
+    // downloaded from the popup's CSV card as a user would, opened, a failed row open to its failure and screenshot
+    name: 'csv-report',
+    size: [1280, 1100],
+    seed: async (ctx) => {
+      const { send, set, scenario, web, browser, extUrl, base, downloads, downloaded } = ctx;
+      const id = await scenario('Checkout with coupon', [
+        { type: 'navigate', url: base + '/page' },
+        { type: 'input', ...css('#email'), value: '${email}', label: 'Email' },
+        { type: 'input', ...css('#coupon'), value: '${coupon}', label: 'Coupon' },
+        click('#apply', 'Apply'),
+        { type: 'readdom', ...css('#toast'), varName: 'message', readFrom: 'text', label: 'Toast' },
+        { type: 'screenshot_tovar', target: 'page', varName: 'after', delay: 0 },
+        { type: 'assert', conditionType: 'textContains', ...css('#toast'), expectedValue: '${expect}', label: 'Check the toast' }
+      ]);
+      const rows = [['An Nguyễn', 'an@shop.test', 'SPRING25', 'coupon expired'], ['Bình Trần', 'binh@shop.test', 'WINTER10', 'coupon expired'],
+        ['Chloe Martin', 'chloe@shop.test', 'SPRING25', 'Saved'], ['Dũng Phạm', 'dung@shop.test', 'FREESHIP', 'coupon expired'],
+        ['Emma Rossi', 'emma@shop.test', 'SPRING25', 'coupon expired']].map(([name, email, coupon, expect]) => ({ name, email, coupon, expect }));
+      await set({ lastSelectedScenario: id,
+        csvSessionData: { headers: ['name', 'email', 'coupon', 'expect'], rows, fileName: 'customers.csv' }, csvExportFormat: 'html' });
+      await web.bringToFront();
+      await send({ type: 'START_CSV_PLAYBACK', scenarioId: id, rows, delayBetween: 300, exportFormat: 'html' });
+      await sleep(1000);
+      for (let t = 0; t < 90_000 && (await send({ type: 'GET_CSV_STATUS' }))?.active; t += 250) await sleep(250);
+      const popup = await browser.openPage(extUrl('popup.html'), { initScript: asActiveTab(base + '/page'), width: 480, height: 900 });
+      try {
+        await sleep(1500);
+        const before = downloads();
+        await popup.evaluate(`(() => { const s = document.getElementById('csvScenarioSelect'); s.value = ${JSON.stringify(id)};
+          s.dispatchEvent(new Event('change', { bubbles: true }));
+          document.getElementById('csvExportFormat').value = 'html'; document.getElementById('csvDownloadResult').click(); })()`);
+        ctx.report = await downloaded(before, f => f.endsWith('.html'));
+      } finally { await popup.close(); }
+    },
+    open: ({ report }) => pathToFileURL(report).href,
+    setup: `
+      await themed('[data-act=theme]', THEME);
+      await until(() => document.querySelectorAll('tr.d-r').length === 5, 'the rows');
+      [...document.querySelectorAll('tr.d-r')].find(r => /Failed/.test(r.querySelector('.pill')?.textContent || '')).click();
+      await until(() => $('.d-x .d-sec.fail'), 'the failed row, open');
+      await wait(600);
+      return ['.d-head', '.d-x .d-sec.fail'];   // from the top to the row's failure: its screenshot and fields lie below
+    `
+  },
+  {
+    // 📱 All sizes (bg/screenshot/sizes.js): the sample page made for phones, with a promo strip too wide for 360 px,
+    // taken whole at the four widths; the sheet it saves beside them is the shot, as the extension wrote it
+    name: 'sizes-sheet',
+    page: 'web',
+    size: [1280, 800],
+    seed: async ({ web }) => {
+      await web.send('Emulation.clearDeviceMetricsOverride');
+      await web.evaluate(`(() => {
+        document.head.insertAdjacentHTML('beforeend', '<meta name="viewport" content="width=device-width">');
+        document.body.style.margin = '24px auto'; document.body.style.padding = '0 8px';
+        document.querySelector('h1').insertAdjacentHTML('afterend',
+          '<div id="promo" style="width:372px;padding:8px 12px;box-sizing:border-box;background:#fde68a;border-radius:6px">Free shipping on orders over $50</div>');
+      })()`);
+    },
+    file: async ({ extPage, webTabId, downloads, downloaded }) => {
+      const before = downloads();
+      const r = await extPage.evaluate(`new Promise(r => chrome.runtime.sendMessage({ type: 'TAKE_SCREENSHOT_SIZES', tabId: ${webTabId} }, x => r(x ?? null)))`, 90_000);
+      if (!r?.success) throw new Error('All sizes: ' + JSON.stringify(r));
+      console.log('  ', r.note || '');
+      return downloaded(before, f => f.endsWith('/sheet.png'));
+    }
   }
 ];
 
@@ -1067,7 +1237,7 @@ try {
   const base = `http://127.0.0.1:${server.address().port}`;
   // What a shot's `seed(ctx)` gets: `send` a message to the extension's worker (from an extension page, as the e2e
   // tests do), `set` storage, `play` a scenario on the web page until the run ends
-  const extPage = await browser.openPage(extUrl('dbtest.html'));
+  const extPage = await browser.openPage(extUrl('dbtest.html?embed=1'));
   const web = await browser.openPage(`${base}/page`, { width: 1000, height: 700 });
   const send = msg => extPage.evaluate(`new Promise(r => chrome.runtime.sendMessage(${JSON.stringify(msg)}, x => r(x ?? null)))`);
   const set = items => extPage.evaluate(`chrome.storage.local.set(${JSON.stringify(items)})`);
@@ -1083,7 +1253,18 @@ try {
     await sleep(500);
     for (let t = 0; t < 30_000 && (await send({ type: 'GET_EXTENSION_STATUS' }))?.playing; t += 250) await sleep(250);
   };
-  const ctx = { base, send, set, scenario, play, web, webTabId, extPage };
+  // A file the extension downloaded (a CSV report, a sheet of sizes): its path, once it has landed
+  // (browser.downloads() lists only .png: the folder is read here)
+  const downloads = () => readdirSync(browser.downloadDir, { recursive: true }).map(String).filter(f => !/\.crdownload$/.test(f));
+  const downloaded = async (before, test, ms = 90_000) => {
+    for (let t = 0; t < ms; t += 250) {
+      const f = downloads().find(x => !before.includes(x) && test(x.split('\\').join('/')));
+      if (f) { await sleep(800); return join(browser.downloadDir, f); }
+      await sleep(250);
+    }
+    throw new Error('nothing was downloaded');
+  };
+  const ctx = { base, send, set, scenario, play, web, webTabId, extPage, browser, extUrl, downloads, downloaded };
   if (parity) {
     // The tab the popup is on: https://app.example.com/login, answered here through CDP like the API shots
     const app = await browser.openPage('about:blank', { width: 1000, height: 700 });
@@ -1146,7 +1327,17 @@ try {
         await sleep(500);
       }
       if (shot.seed) await shot.seed(ctx);
-      const page = onWeb ? web : shot.page === 'popup.html'
+      // A picture the extension itself made (`file`): saved as it is, nothing around it
+      if (shot.file) {
+        try {
+          copyFileSync(await shot.file(ctx), `${out}.png`);
+          execFileSync('python', ['-c', WEBP, `${out}.png`, `${out}.webp`]);
+          console.log(`✓ ${shot.name}${theme === 'dark' ? '-dark' : ''} — the extension's own file`);
+        } catch (e) { failed++; console.error(`✗ ${shot.name} (${theme}): ${e.message}`); }
+        finally { if (shot.cleanup) await shot.cleanup(ctx).catch(() => {}); }
+        continue;
+      }
+      const page = onWeb ? web : shot.open ? await browser.openPage(await shot.open(ctx), { width, height }) : shot.page === 'popup.html'
         ? await browser.openPage(extUrl('popup.html'), { initScript: asActiveTab(`${base}/page`), width, height })
         : await browser.openPage(extUrl(shot.page), { width, height });
       if (shot.api) await answerApi(page);

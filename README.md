@@ -236,8 +236,9 @@ See [`screenshots/`](screenshots/):
 | `shot-pop-insert`, `-eye`, `-lastrun-nochecks`, `-turnon`, `-nowplaying` (`.png` / `-dark.png`) | The real popup, as the other `pop-*`: `pop-insert` (the `+` under a step in a Switch case — the dashed row and the Add card's *Insert at #6 · Switch 4 › case "admin"*), `pop-eye` (👁 on the selector `input`: *2 matches — playback uses the first…*), `pop-lastrun-nochecks` (a played run with no Assert: *✓ Finished · no checks* and its hint), `pop-turnon` (the *Off on this tab* question Start Recording asks on a tab that is off), `pop-nowplaying` (Now Playing, amber, during a run held at a failed step). `capture-shots.mjs` |
 | `shot-page-recording`, `shot-page-run` (`.png` / `-dark.png`) | The sample Checkout page itself (`page: 'web'` in `capture-shots.mjs`), drawn on by the content script in the popup's theme: `page-recording` (the *● Recording — Pocket QA* bar after a real `START_RECORD`), `page-run` (a real run held at a step whose element is missing: the *Action 4 of 5 failed* question with Retry / Skip / Stop, and the run panel in amber) |
 | `shot-db-risk.png` / `-dark.png` | The Adminer panel's question before a statement that may change a whole table — the extension's own `panel.preview()` with the `risk.*` strings, called the way `dbtools/capture-sql.js` `confirmRisks` calls it for `DELETE FROM orders`; no Adminer runs in the script to type it into. `capture-shots.mjs` |
-| `shot-api-*.png` / `-dark.png` | `apitest.html` with a seeded "Shop" folder (`apiCasesState`) whose requests to `api.shop.example` are answered over CDP inside the browser: `api-send` (a request sent, Passed), `api-checks` (one check of three false — Failed), `api-env` (the Environments dialog over the Tools tab's variables), `api-run` (a folder run: 3 passed, 1 failed, 1 broken), `api-import` (a Postman collection previewed), `api-ask` (the question before a run that writes; not on a page yet). Taken from the 1.0.34 build (`b03e09b`; `page-check` from `f563479`, which fixed the dark menu's title). `capture-shots.mjs` |
+| `shot-api-*.png` / `-dark.png` | `apitest.html` with a seeded "Shop" folder (`apiCasesState`) whose requests to `api.shop.example` are answered over CDP inside the browser: `api-send` (a request sent, Passed), `api-checks` (one check of three false — Failed), `api-env` (the Environments dialog over the Tools tab's variables), `api-run` (a folder run: 3 passed, 1 failed, 1 broken), `api-import` (a Postman collection previewed), `api-ask` (the question before a run that writes; not on a page yet). Taken in embed mode (`apitest.html?embed=1`, as the dashboard frames it: since 1.0.35 the tool pages opened on their own move to the dashboard), the same for `sql-*` and `db-manager`. `capture-shots.mjs` |
 | `shot-pop-run-history`, `-play-range`, `-run-as`, `-recent`, `-test-data`, `shot-page-check` (`.png` / `-dark.png`) | 1.0.34, the real popup and page as the other `pop-*` / `page-*`: `pop-run-history` (seven real runs of one scenario, its Assert held or not by `${want}` — *〰 Flaky?*), `pop-play-range` (▶ on a row number: Play from / up to / only #3), `pop-run-as` (Manage Scenarios set to iPhone 14 on 3G), `pop-recent` (three real captures of the sample page under Recent captures), `pop-test-data` (a Random variable of the Test data kind, Email at shop.test), `page-check` (recording, a real Alt + click through CDP on the toast: the ✓ Check menu). `capture-shots.mjs` |
+| `shot-pop-pause`, `shot-dash-overview`, `shot-csv-report`, `shot-sizes-sheet` (`.png` / `-dark.png`) | 1.0.35: `pop-pause` (a real run of *Checkout with coupon* waiting at a breakpoint: *paused before #4*, ▶ Go on / ⤼ Step / ■ Stop in Now Playing, the red dot on #4), `dash-overview` (`dashboard.html#/overview` over two folders, five scenarios, two schedules, two real captures, a real failed run and 15 days of seeded `runHistory`; the likely cause is a seeded `dbtoolsSessions` session left open), `csv-report` (the HTML report a real five-row CSV run downloaded — `file:` opened in the browser, one failed row open), `sizes-sheet` (📱 All sizes on the sample page with a 372 px banner: the extension's own `sheet.png`, copied as it was saved — light and dark are the same file). `capture-shots.mjs` |
 
 ### Parity check: the demo against the real popup
 
@@ -249,7 +250,7 @@ at the toolbar popup's 480×600. It takes `popup-demo.html?tab=…&theme=…` at
 pair: identical, or how much differs and where. The real | demo | diff strips go to `PARITY_OUT` (a temp folder by
 default); Record & Play light is copied to `screenshots/shot-parity.png`.
 
-Last run (2026-11-22, `b03e09b`, 1.0.34): **8 of 10 pairs identical**; Record & Play differs in one 12×10 box, light and dark. (1.0.34 made a saved scenario's row numbers buttons — ▶ Play from / up to / only — and `demo.js` §5 builds them the same way, or the dark numbers differ.)
+Last run (2026-12-12, 1.0.35 — `f0717b5` plus the extension's uncommitted working tree): **8 of 10 pairs identical**; Record & Play differs in one 12×10 box (13×10 dark), the ↩ Undo button. 1.0.35's popup changes — the 📊 dashboard button, Now Playing's ▶ Go on / ⤼ Step / ⏸ Pause, the Export Code rows, 📱 All sizes — needed nothing in `demo.js` / `demo.css`. (1.0.34 made a saved scenario's row numbers buttons — ▶ Play from / up to / only — and `demo.js` §5 builds them the same way, or the dark numbers differ.)
 
 | Allowed difference | Why |
 |---|---|
@@ -272,7 +273,7 @@ EXT_REPO="D:/path/to/Pocket QA" node capture-shots.mjs   # default ../01-extensi
 ```
 
 Shoot the build that is on the Store, not whatever the extension repo has checked out: `git -C "../01-extension" archive <commit>`
-into an empty folder and point `EXT_REPO` at it (1.0.34 = `f563479`, the build zipped in `03-store/releases`; 1.0.30 was `4fb11ce`).
+into an empty folder and point `EXT_REPO` at it (1.0.34 = `f563479`, the build zipped in `03-store/releases`; 1.0.30 was `4fb11ce`). The 1.0.35 shots were taken before it was zipped, from `f0717b5` plus the uncommitted working tree (`git ls-files -co --exclude-standard`): take them again if the zipped build differs.
 
 It loads the unpacked extension in Edge or Chromium through the extension repo's own CDP driver
 (`tools/lib/cdp-browser.mjs`, the one its e2e tests run on — branded Chrome ignores `--load-extension`), opens the
@@ -282,7 +283,8 @@ a panel — not the whole window, so a restyle of the page around it doesn't dat
 light then dark, as `screenshots/shot-<name>[-dark].png` plus its lossless WebP twin (Pillow, the same settings as the
 one-liner below — Chrome's own WebP is lossy even at quality 100). Every run starts from a fresh profile, so running
 it again gives byte-identical files — except where the page shows a time it measured (the API shots' ms, a run's clock). Adding a shot is one entry in its `SHOTS` array: a page, a window size and a
-`setup` that runs in the page and returns the selector to capture.
+`setup` that runs in the page and returns the selector to capture. A shot can also open a page the run made (`open`, e.g. the CSV HTML
+report it downloaded — `downloaded()` waits for the file), or be the extension's own file (`file`, the All sizes sheet), copied as saved.
 
 ### How the older shots were made
 

@@ -192,7 +192,7 @@ var FEATURES_EN = {
       'Steps run inside iframes, and a run picks up where it left off when the page reloads mid-playback.',
       'A step that fails asks <b>Retry / Skip / Stop</b>, so one flaky element doesn’t throw away the whole run.',
       'Native dropdowns that ignore a synthetic click get a real, trusted click instead.',
-      'A run panel on the page and Now Playing in the popup show the step in flight, with ■ Stop; a notification tells you how the run ended.'
+      'The run panel on the page and Now Playing in the popup follow each step, with <b>⏸ Pause</b> and <b>■ Stop</b>; a notification tells you how the run ended.'
     ],
     steps: [
       ['Pick a scenario', 'Select it under Manage Scenarios — or several, in order, under Sequence Scenarios.'],
@@ -294,7 +294,7 @@ var FEATURES_EN = {
         images: [{
           src: 'screenshots/shot-pop-play-range.webp',
           srcDark: 'screenshots/shot-pop-play-range-dark.webp',
-          alt: 'The action list of Checkout with coupon, step 3 Apply clicked by its number: a menu offers ▶ Play from #3, ▶ Play #1–#3 and ▶ Play only #3, with a hint that Shift + click on a second number plays the steps between.',
+          alt: 'The action list of Checkout with coupon, step 3 Apply clicked by its number: a menu offers ▶ Play from #3, ▶ Play #1–#3, ▶ Play only #3 and ● Pause before #3, with a hint that Shift + click on a second number plays the steps between.',
           caption: 'Step 3’s number: from it, up to it, or only it.'
         }],
         points: [
@@ -302,6 +302,24 @@ var FEATURES_EN = {
           '<span class="kbd">Shift</span> + click a second number plays the steps between the two.',
           'A Read DOM the part leaves out but needs can be played first, so its <code>${variable}</code> is not empty.',
           'A part shows on the Last run card as a part, and is never counted in the run history.'
+        ]
+      },
+      {
+        title: 'Pause before a step',
+        nav: 'Pause',
+        lead: 'Put a pause on a step’s number: the run stops just before it, then goes on one step at a time.',
+        images: [{
+          src: 'screenshots/shot-pop-pause.webp',
+          srcDark: 'screenshots/shot-pop-pause-dark.webp',
+          alt: 'The popup during a run of Checkout with coupon that waits before step 4: Now Playing reads paused before #4, with ▶ Go on, ⤼ Step and ■ Stop; in the action list below, a red dot marks step 4, Check the toast.',
+          caption: 'The run waits before #4, marked by its red dot.'
+        }],
+        points: [
+          'A step’s number → <b>● Pause before #N</b>: a red dot where Play and Resume wait.',
+          '<b>▶ Go on</b> to the next pause, <b>⤼ Step</b> one step, <b>■ Stop</b> — on the page and in Now Playing.',
+          '<b>⏸ Pause</b> during a run lets the step in flight finish, then waits.',
+          'Fix the waiting step and it plays as fixed; pauses move with their steps.',
+          'Saved on this machine only; sequences, CSV runs and schedules never wait.'
         ]
       },
       {
@@ -421,6 +439,24 @@ var FEATURES_EN = {
           '<b>〰 Flaky?</b> when it failed and passed again with the same steps — a pass that needed no edit.',
           '<b>⤵ Failing since …</b> when it has failed run after run, after passing before.',
           'Click a dot for that run: how it started, how long it took, its first failure; <b>All runs</b> lists them all.'
+        ]
+      },
+      {
+        title: 'The dashboard: every run on one page',
+        nav: 'Dashboard',
+        lead: 'The dashboard button in the popup’s status bar opens one page over all your Pocket QA data.',
+        images: [{
+          src: 'screenshots/shot-dash-overview.webp',
+          srcDark: 'screenshots/shot-dash-overview-dark.webp',
+          alt: 'The dashboard’s Overview: Checkout with coupon has failed every run since the day before — its failed Assert, expected text containing Saved, got Error: coupon expired, and a likely cause: a DB test session that changed coupons, orders, cart_items and products and was never rolled back, with Review rollback, Open scenario and Compare captures. Below: runs and pass rate over the last 7 days, five scenarios in two folders, the next scheduled run, each scenario’s last 20 runs as coloured squares, and today’s schedule.',
+          caption: 'The Overview: what fails, since when, and a likely cause.'
+        }],
+        points: [
+          'First, the scenario failing longest: its failed step and a picture of the page.',
+          'Beside it, a likely cause: a DB session not rolled back, or a failed API call.',
+          'Pass rate over 7 days, last 20 runs per scenario, today’s schedule.',
+          'API, SQL, DB tests, image editor, code export inside; <span class="kbd">Ctrl+K</span> searches.',
+          'While scenarios fail, the popup’s button turns into a red pill: <b>2 failing</b>.'
         ]
       },
       {
@@ -611,7 +647,7 @@ var FEATURES_EN = {
       'Configurable delay between rows, from 0.5 s up to 10 s or a custom value, to stay gentle on the target site.',
       'Live progress row by row, with a countdown to the next row.',
       'Screenshot → Variable steps put each row’s capture into the results.',
-      'Export as Excel XLSX with images in cells, HTML with embedded images, or a ZIP of screenshots + CSV.'
+      'Export as Excel XLSX with images in cells, an HTML report you can filter, or a ZIP of screenshots + CSV.'
     ],
     steps: [
       ['Record with&nbsp;variables', 'Put <code>${name}</code> where the data goes — a login, a search term, a quantity.'],
@@ -627,7 +663,7 @@ var FEATURES_EN = {
           head: ['Format', 'What you get'],
           rows: [
             ['Excel XLSX', 'One row per CSV row, screenshots embedded in their cells, Run Result and Action Failed at the end.'],
-            ['HTML', 'A self-contained report with the images embedded — opens in any browser.'],
+            ['HTML', 'A report page that works offline: pass rate, failures by step, filters, and each row’s screenshots and fields.'],
             ['ZIP', '<code>results.csv</code> plus one folder per row holding that row’s screenshots.']
           ]
         },
@@ -636,6 +672,23 @@ var FEATURES_EN = {
           '<b>Action Failed</b> lists each failure with its reason: <code>[7] assert "Check toast": Expected text "Saved", got "Error"</code>.',
           'A finished run counts its rows the same way: <code>12 passed · 2 failed · 1 broken</code>.',
           'Your own CSV may have a column called Run Result — the added columns are told apart by position, so it keeps its values.'
+        ]
+      },
+      {
+        title: 'The HTML report',
+        nav: 'HTML report',
+        lead: 'One file that opens in any browser, offline too: the run at a glance, then every row.',
+        images: [{
+          src: 'screenshots/shot-csv-report.webp',
+          srcDark: 'screenshots/shot-csv-report-dark.webp',
+          alt: 'The HTML report of a CSV run of Checkout with coupon on customers.csv, 5 rows: pass rate 80%, 4 passed, 1 failed, a donut of the results, failures by step — step 7, assert Check the toast — and five screenshots under Evidence; below, the rows with their name, email, coupon and expect columns, row 3 open to its failure: expected text containing Saved, got Error: coupon expired.',
+          caption: 'Five customers; the failed row open to its failure.'
+        }],
+        points: [
+          'On top: the pass rate, the rows by verdict, the failures by step and every screenshot.',
+          'Filter by result, failed step or a column’s value, or search — <code>binh</code> finds <i>Bình</i>.',
+          'A row opens to its failures, screenshots and fields: from the CSV and read from the page.',
+          'Hide columns, or all the empty or same-in-every-row ones at once; light or dark.'
         ]
       },
       {
@@ -719,6 +772,23 @@ var FEATURES_EN = {
         ]
       },
       {
+        title: 'All sizes: one page, four screens',
+        nav: 'All sizes',
+        lead: '<b>📱 All sizes</b> takes the whole page at phone, tablet and desktop widths — and says which one scrolls sideways.',
+        images: [{
+          src: 'screenshots/shot-sizes-sheet.webp',
+          srcDark: 'screenshots/shot-sizes-sheet-dark.webp',
+          alt: 'The sheet All sizes saved for the sample Checkout page: the page whole at 360 px, 390 px (iPhone 14), 820 px (iPad) and 1280 px (Desktop), side by side under their labels; at 360 px a promo strip sticks out, so that picture has a red frame, a line at the screen’s edge, a box round the strip and the note 380 px wide.',
+          caption: 'At 360 px the page is 380 px wide: framed in red.'
+        }],
+        points: [
+          'Capture → <b>📱 All sizes</b>: a full-page capture at 360 (Galaxy S20), 390 (iPhone 14), 820 (iPad) and 1280 px (Desktop).',
+          'The four pictures and a sheet of them side by side land in one folder — saved without asking.',
+          'A width that scrolls sideways is named in the toast — <code>⚠ 360 px: the page is 380 px wide (div#promo)</code> — and framed in red on the sheet.',
+          'The page is laid out as each device, not reloaded, then given back as it was; the sheet joins Recent captures and the clipboard.'
+        ]
+      },
+      {
         title: 'Copied, and kept for later',
         nav: 'Recent captures',
         lead: 'Every capture goes to the clipboard as it is saved, and stays under <b>Recent captures</b> in the Capture tab.',
@@ -738,7 +808,7 @@ var FEATURES_EN = {
       {
         title: 'Inside the Image Editor',
         nav: 'Image Editor',
-        lead: 'Any capture — or any image from the clipboard or a file — opens in an editor of its own window.',
+        lead: 'Any capture — or any image from the clipboard or a file — opens in the Image Editor, a page of the dashboard.',
         images: [{
           src: 'screenshots/shot-image-editor.webp',
           srcDark: 'screenshots/shot-image-editor-dark.webp',
@@ -991,7 +1061,7 @@ var FEATURES_EN = {
       'Everything runs locally in the page — your SQL never leaves the browser.'
     ],
     steps: [
-      ['Open it', 'Tools → SQL Test Case Designer opens in its own tab.'],
+      ['Open it', 'Tools → SQL Test Case Designer opens in the dashboard.'],
       ['Paste a query', 'Or pick one of six examples. MySQL backticks, SQL Server brackets, ANSI quotes and <code>?</code> / <code>:name</code> / <code>@name</code> / <code>$1</code> parameters all parse.'],
       ['Review the cases', 'Filter by priority, clause or column; click a case for the rows it needs.'],
       ['Export', 'CSV for TestRail or Jira, JSON, a per-table Data CSV, or Verify SQL.']
@@ -1047,7 +1117,7 @@ var FEATURES_EN = {
       {
         title: 'The case list and inspector',
         nav: 'Case list',
-        lead: 'A three-column workspace in its own tab, not a popup panel.',
+        lead: 'A three-column workspace in the dashboard, not a popup panel.',
         images: [{
           src: 'screenshots/shot-sql-workspace.webp',
           srcDark: 'screenshots/shot-sql-workspace-dark.webp',
@@ -1160,7 +1230,7 @@ var FEATURES_EN = {
           '<b>Merged</b> folds A→B→C on one row into one statement straight back to A.',
           'Undo or re-apply one change from its row, or tick several and roll back just those.',
           'Export a session as <code>.sql</code> or <code>.json</code>.',
-          'The manager page has the SQL and API pages’ frame: its session rail folds away with ☰ or ⟨.'
+          'The manager page is the dashboard’s DB sessions page: its session rail folds away with ☰ or ⟨.'
         ]
       },
       {
@@ -1265,7 +1335,7 @@ var FEATURES_EN = {
       'Export to Postman for Newman in CI, and import a Postman collection back.'
     ],
     steps: [
-      ['Open it', 'Tools → API Tests → <b>Manage API tests</b> opens a full tab.'],
+      ['Open it', 'Tools → API Tests → <b>Manage API tests</b> opens them in the dashboard.'],
       ['Add a request', '<b>＋ Request</b>, or <b>Paste cURL</b> from DevTools → Network → Copy as cURL.'],
       ['Check it', 'Add checks, or click a key in the JSON response to check it.'],
       ['Run', 'Send one, or <b>▶ Run folder</b>; save the results as CSV or the folder for Postman.']
