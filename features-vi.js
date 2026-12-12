@@ -166,7 +166,7 @@ var FEATURES_VI = {
       'Các bước chạy được bên trong iframe, và lần chạy tiếp tục từ chỗ dừng khi trang tải lại giữa chừng.',
       'Bước bị lỗi sẽ hỏi <b>Retry / Skip / Stop</b>, nên một phần tử chập chờn không làm hỏng cả lần chạy.',
       'Dropdown gốc bỏ qua click giả lập sẽ nhận một cú click thật, tin cậy.',
-      'Run panel trên trang và Now Playing trong popup cho thấy bước đang chạy, kèm nút ■ Stop; một thông báo cho biết lần chạy kết thúc ra sao.'
+      'Run panel trên trang và Now Playing trong popup theo từng bước, kèm <b>⏸ Pause</b> và <b>■ Stop</b>; một thông báo cho biết lần chạy kết thúc ra sao.'
     ],
     steps: [
       ['Chọn kịch bản', 'Chọn trong Manage Scenarios — hoặc chọn nhiều, theo thứ tự, trong Sequence Scenarios.'],
@@ -258,7 +258,7 @@ var FEATURES_VI = {
         nav: 'Chạy một phần',
         lead: 'Bấm vào số của một bước để chạy từ nó, tới nó, hoặc chỉ nó — trên trang đúng như hiện tại.',
         images: [{
-          alt: 'Danh sách bước của Checkout with coupon, bấm vào số của bước 3 Apply: một menu đưa ra ▶ Play from #3, ▶ Play #1–#3 và ▶ Play only #3, kèm gợi ý Shift + click vào số thứ hai để chạy các bước ở giữa.',
+          alt: 'Danh sách bước của Checkout with coupon, bấm vào số của bước 3 Apply: một menu đưa ra ▶ Play from #3, ▶ Play #1–#3, ▶ Play only #3 và ● Pause before #3, kèm gợi ý Shift + click vào số thứ hai để chạy các bước ở giữa.',
           caption: 'Số của bước 3: từ nó, tới nó, hoặc chỉ nó.'
         }],
         points: [
@@ -266,6 +266,22 @@ var FEATURES_VI = {
           '<span class="kbd">Shift</span> + click vào số thứ hai thì chạy các bước nằm giữa hai số.',
           'Read DOM mà phần đó bỏ ra ngoài nhưng lại cần thì có thể chạy trước, để <code>${variable}</code> của nó không rỗng.',
           'Một phần hiện trên thẻ Last run là một phần, và không bao giờ được tính vào lịch sử chạy.'
+        ]
+      },
+      {
+        title: 'Tạm dừng trước một bước',
+        nav: 'Tạm dừng',
+        lead: 'Đặt điểm dừng trên số của một bước: lần chạy dừng ngay trước nó, rồi đi tiếp từng bước một.',
+        images: [{
+          alt: 'Popup trong lúc chạy Checkout with coupon, đang chờ trước bước 4: Now Playing ghi paused before #4, kèm ▶ Go on, ⤼ Step và ■ Stop; trong danh sách bước bên dưới, một chấm đỏ đánh dấu bước 4, Check the toast.',
+          caption: 'Lần chạy chờ trước #4, có chấm đỏ đánh dấu.'
+        }],
+        points: [
+          'Số của bước → <b>● Pause before #N</b>: một chấm đỏ, nơi Play và Resume dừng chờ.',
+          '<b>▶ Go on</b> tới điểm dừng kế, <b>⤼ Step</b> một bước, <b>■ Stop</b> — trên trang và trong Now Playing.',
+          '<b>⏸ Pause</b> khi đang chạy: bước hiện tại chạy xong rồi mới chờ.',
+          'Sửa bước đang chờ thì nó chạy theo bản đã sửa; điểm dừng đi theo bước của nó.',
+          'Chỉ lưu trên máy này; sequence, lần chạy CSV và lịch hẹn không bao giờ chờ.'
         ]
       },
       {
@@ -375,6 +391,22 @@ var FEATURES_VI = {
           '<b>〰 Flaky?</b> khi test lỗi rồi lại đạt với đúng các bước đó — đạt mà không cần sửa gì.',
           '<b>⤵ Failing since …</b> khi test lỗi liên tiếp nhiều lần, sau khi từng đạt.',
           'Bấm vào một chấm để xem lần chạy đó: chạy bằng cách nào, mất bao lâu, lỗi đầu tiên; <b>All runs</b> liệt kê tất cả.'
+        ]
+      },
+      {
+        title: 'Dashboard: mọi lần chạy trên một trang',
+        nav: 'Dashboard',
+        lead: 'Nút dashboard trên thanh trạng thái của popup mở một trang chứa mọi dữ liệu Pocket QA của bạn.',
+        images: [{
+          alt: 'Trang Overview của dashboard: Checkout with coupon lỗi ở mọi lần chạy từ hôm trước — Assert lỗi, mong đợi chữ chứa Saved nhưng nhận Error: coupon expired, và nguyên nhân có thể: một phiên DB test đã sửa coupons, orders, cart_items và products mà chưa rollback, kèm Review rollback, Open scenario và Compare captures. Bên dưới: số lần chạy và tỉ lệ đạt 7 ngày qua, năm kịch bản trong hai thư mục, lần chạy hẹn giờ kế tiếp, 20 lần chạy gần nhất của từng kịch bản dạng ô màu, và lịch hôm nay.',
+          caption: 'Overview: cái gì lỗi, từ bao giờ, và nguyên nhân có thể.'
+        }],
+        points: [
+          'Đầu tiên là kịch bản lỗi lâu nhất: bước bị lỗi và ảnh của trang lúc đó.',
+          'Kèm nguyên nhân có thể: phiên DB chưa rollback, hay API request bị lỗi.',
+          'Tỉ lệ đạt 7 ngày, 20 lần chạy gần nhất của từng kịch bản, lịch hôm nay.',
+          'API, SQL, DB test, trình sửa ảnh và export code mở ngay bên trong; <span class="kbd">Ctrl+K</span> để tìm.',
+          'Khi có kịch bản đang lỗi, nút trên popup thành nhãn đỏ: <b>2 failing</b>.'
         ]
       },
       {
@@ -550,7 +582,7 @@ var FEATURES_VI = {
       'Thời gian nghỉ giữa các dòng tuỳ chỉnh, từ 0.5 s tới 10 s hoặc một giá trị riêng, để không gây áp lực lên trang đích.',
       'Tiến trình hiển thị trực tiếp từng dòng, kèm đếm ngược tới dòng tiếp theo.',
       'Các bước Screenshot → Variable đưa ảnh chụp của từng dòng vào kết quả.',
-      'Xuất ra Excel XLSX có ảnh trong ô, HTML có ảnh nhúng, hoặc ZIP gồm ảnh chụp + CSV.'
+      'Xuất ra Excel XLSX có ảnh trong ô, báo cáo HTML lọc được, hoặc ZIP gồm ảnh chụp + CSV.'
     ],
     steps: [
       ['Ghi với biến', 'Đặt <code>${name}</code> vào chỗ cần dữ liệu — thông tin đăng nhập, từ khoá tìm kiếm, số lượng.'],
@@ -566,7 +598,7 @@ var FEATURES_VI = {
           head: ['Định dạng', 'Bạn nhận được'],
           rows: [
             ['Excel XLSX', 'Mỗi dòng CSV một dòng, ảnh chụp nhúng trong ô, cột Run Result và Action Failed ở cuối.'],
-            ['HTML', 'Một báo cáo độc lập có ảnh nhúng — mở được bằng mọi trình duyệt.'],
+            ['HTML', 'Một trang báo cáo chạy cả khi offline: tỉ lệ đạt, lỗi theo bước, bộ lọc, ảnh và dữ liệu của từng dòng.'],
             ['ZIP', '<code>results.csv</code> cùng một thư mục cho mỗi dòng, chứa ảnh chụp của dòng đó.']
           ]
         },
@@ -575,6 +607,21 @@ var FEATURES_VI = {
           '<b>Action Failed</b> liệt kê từng lỗi kèm lý do: <code>[7] assert "Check toast": Expected text "Saved", got "Error"</code>.',
           'Lần chạy kết thúc đếm các dòng theo cùng cách: <code>12 passed · 2 failed · 1 broken</code>.',
           'File CSV của bạn có thể có sẵn cột tên Run Result — các cột thêm vào được phân biệt theo vị trí, nên cột đó vẫn giữ giá trị của nó.'
+        ]
+      },
+      {
+        title: 'Báo cáo HTML',
+        nav: 'Báo cáo HTML',
+        lead: 'Một file mở bằng mọi trình duyệt, cả khi offline: tổng quan lần chạy, rồi tới từng dòng.',
+        images: [{
+          alt: 'Báo cáo HTML của lần chạy CSV Checkout with coupon trên customers.csv, 5 dòng: tỉ lệ đạt 80%, 4 đạt, 1 lỗi, biểu đồ tròn kết quả, lỗi theo bước — bước 7, assert Check the toast — và năm ảnh chụp trong Evidence; bên dưới là các dòng với cột name, email, coupon và expect, dòng 3 đang mở phần lỗi: mong đợi chữ chứa Saved, nhận Error: coupon expired.',
+          caption: 'Năm khách hàng; dòng lỗi đang mở phần lỗi.'
+        }],
+        points: [
+          'Trên cùng: tỉ lệ đạt, số dòng theo kết quả, lỗi theo bước và mọi ảnh chụp.',
+          'Lọc theo kết quả, bước lỗi hay giá trị cột, hoặc tìm — gõ <code>binh</code> vẫn ra <i>Bình</i>.',
+          'Mở một dòng để xem lỗi, ảnh và các trường: từ CSV và đọc được từ trang.',
+          'Ẩn cột, hoặc ẩn một lần mọi cột trống hay giống nhau ở mọi dòng; sáng hoặc tối.'
         ]
       },
       {
@@ -647,6 +694,21 @@ var FEATURES_VI = {
         ]
       },
       {
+        title: 'All sizes: một trang, bốn màn hình',
+        nav: 'All sizes',
+        lead: '<b>📱 All sizes</b> chụp trọn trang ở độ rộng điện thoại, máy tính bảng và máy tính — và cho biết khổ nào bị cuộn ngang.',
+        images: [{
+          alt: 'Tấm ghép All sizes lưu cho trang Checkout mẫu: cả trang ở 360 px, 390 px (iPhone 14), 820 px (iPad) và 1280 px (Desktop), đặt cạnh nhau dưới nhãn của chúng; ở 360 px một dải khuyến mãi thò ra ngoài, nên ảnh đó có khung đỏ, một vạch ở mép màn hình, một ô quanh dải đó và ghi chú 380 px wide.',
+          caption: 'Ở 360 px trang rộng 380 px: khung đỏ.'
+        }],
+        points: [
+          'Capture → <b>📱 All sizes</b>: chụp cả trang ở 360 (Galaxy S20), 390 (iPhone 14), 820 (iPad) và 1280 px (Desktop).',
+          'Bốn ảnh và một tấm ghép chúng cạnh nhau vào chung một thư mục — lưu luôn, không hỏi.',
+          'Khổ nào bị cuộn ngang thì toast nêu tên — <code>⚠ 360 px: the page is 380 px wide (div#promo)</code> — và tấm ghép đóng khung đỏ.',
+          'Trang được dàn như từng thiết bị, không tải lại, xong trả về như cũ; tấm ghép vào Recent captures và clipboard.'
+        ]
+      },
+      {
         title: 'Đã chép, và giữ lại để dùng sau',
         nav: 'Ảnh vừa chụp',
         lead: 'Mỗi ảnh chụp được chép vào clipboard ngay khi lưu, và nằm trong <b>Recent captures</b> ở tab Capture.',
@@ -664,7 +726,7 @@ var FEATURES_VI = {
       {
         title: 'Bên trong Image Editor',
         nav: 'Image Editor',
-        lead: 'Mọi ảnh chụp — hoặc ảnh bất kỳ từ clipboard hay file — mở trong trình sửa có cửa sổ riêng.',
+        lead: 'Mọi ảnh chụp — hoặc ảnh bất kỳ từ clipboard hay file — mở trong Image Editor, một trang của dashboard.',
         images: [{
           alt: 'Image Editor đang mở một ảnh chụp dashboard mẫu, có khung chữ nhật và mũi tên chú thích, bảng Stamp mở bên phải với các tuỳ chọn watermark thời gian.',
           caption: 'Một khung chữ nhật, một mũi tên và bảng Stamp.'
@@ -895,7 +957,7 @@ var FEATURES_VI = {
       'Mọi thứ chạy cục bộ trong trang — câu SQL của bạn không bao giờ rời khỏi trình duyệt.'
     ],
     steps: [
-      ['Mở công cụ', 'Tools → SQL Test Case Designer mở trong một tab riêng.'],
+      ['Mở công cụ', 'Tools → SQL Test Case Designer mở trong dashboard.'],
       ['Dán câu truy vấn', 'Hoặc chọn một trong sáu câu mẫu. Dấu backtick của MySQL, ngoặc vuông của SQL Server, dấu nháy ANSI và tham số <code>?</code> / <code>:name</code> / <code>@name</code> / <code>$1</code> đều đọc được.'],
       ['Xem các case', 'Lọc theo độ ưu tiên, mệnh đề hoặc cột; bấm vào một case để xem các dòng dữ liệu nó cần.'],
       ['Xuất', 'CSV cho TestRail hoặc Jira, JSON, Data CSV theo từng bảng, hoặc Verify SQL.']
@@ -947,7 +1009,7 @@ var FEATURES_VI = {
       {
         title: 'Danh sách case và khung chi tiết',
         nav: 'Danh sách case',
-        lead: 'Không gian làm việc ba cột trong tab riêng, không phải bảng nhỏ trong popup.',
+        lead: 'Không gian làm việc ba cột trong dashboard, không phải bảng nhỏ trong popup.',
         images: [{
           alt: 'SQL Test Case Designer: cột truy vấn bên trái với câu SQL đã dán, danh sách case được sinh ở giữa với thống kê và bộ lọc kỹ thuật, và khung chi tiết case bên phải với lý do, các dòng dữ liệu mẫu và câu truy vấn cần chạy.',
           caption: 'Câu truy vấn, danh sách case và chi tiết một case — 67 case từ một câu.'
@@ -1050,7 +1112,7 @@ var FEATURES_VI = {
           '<b>Merged</b> gộp A→B→C trên một dòng thành một câu lệnh đưa thẳng về A.',
           'Hoàn tác hoặc áp lại một thay đổi ngay trên dòng của nó, hoặc đánh dấu vài cái và chỉ rollback chúng.',
           'Xuất phiên ra <code>.sql</code> hoặc <code>.json</code>.',
-          'Trang quản lý dùng chung khung với trang SQL và API: cột phiên bên trái thu gọn bằng ☰ hoặc ⟨.'
+          'Trang quản lý là trang DB sessions của dashboard: cột phiên bên trái thu gọn bằng ☰ hoặc ⟨.'
         ]
       },
       {
@@ -1149,7 +1211,7 @@ var FEATURES_VI = {
       'Xuất sang Postman để chạy Newman trong CI, và nhập lại collection Postman.'
     ],
     steps: [
-      ['Mở công cụ', 'Tools → API Tests → <b>Manage API tests</b> mở một tab riêng.'],
+      ['Mở công cụ', 'Tools → API Tests → <b>Manage API tests</b> mở trong dashboard.'],
       ['Thêm request', '<b>＋ Request</b>, hoặc <b>Paste cURL</b> từ DevTools → Network → Copy as cURL.'],
       ['Kiểm tra', 'Thêm check, hoặc bấm vào một key trong JSON response để kiểm tra nó.'],
       ['Chạy', 'Send từng cái, hoặc <b>▶ Run folder</b>; lưu kết quả ra CSV hoặc thư mục cho Postman.']

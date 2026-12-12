@@ -117,7 +117,9 @@
         if (!lowest) break;
         if (spare.includes(lowest)) { lowest.classList.add('trim'); box.classList.add('trimmed'); }
         // Whole pixels: a section over by 0.00001px shrank its screenshot by less than layout can show, forever (1366×605)
-        else if (lowest === col) tall.forEach(m => m.style.maxHeight = Math.max(floor(m), m.getBoundingClientRect().height - Math.ceil(over)) + 'px');
+        // Its frame lets go of the height it was held at (holdRows), or the screenshot shrinks inside a frame that
+        // doesn't, and the lists give up every item instead
+        else if (lowest === col) tall.forEach(m => { if (m.closest('.shot')) hold(m.closest('.shot')); m.style.maxHeight = Math.max(floor(m), m.getBoundingClientRect().height - Math.ceil(over)) + 'px'; });
         else {
           shown(lowest).slice(-step(lowest)).forEach(c => c.classList.add('trim'));
           box.classList.add('trimmed');   // shows the button, which takes room too
