@@ -1443,7 +1443,7 @@ var FEATURES_EN = {
     facts: [['10', 'rebindable hotkeys'], ['4', 'notification categories'], ['1 file', 'full backup']],
     tab: 'tabSettings',
     tabLabel: 'Settings tab',
-    video: { file: 'pocket-qa-12-hotkeys-backup-and-settings', title: 'Hotkeys, backup and settings', length: '1:22' },
+    video: { file: 'pocket-qa-12-hotkeys-backup-and-settings', title: 'Hotkeys, backup and settings', length: '1:30' },
     points: [
       'Every hotkey can be rebound, and the bindings sync across your Chrome profile.',
       'Import and export scenarios or whole folders as JSON; back up and restore all data in one file.',

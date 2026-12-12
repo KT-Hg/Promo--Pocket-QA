@@ -310,7 +310,7 @@ python -c "import re; from PIL import Image; [Image.open(w[:-5]+'.png').save(w, 
 ```
 
 ## Demo videos
-One story told in 13 videos, recorded from extension v1.0.35 (`f0717b5`), every part and the trailer: testing the checkout of **Demo Books**, a made-up store
+One story told in 13 videos, recorded from extension v1.0.35 (`f0717b5`), every part and the trailer, then parts 7 and 12 and the trailer again from `0e23297`, the build zipped for the Store: testing the checkout of **Demo Books**, a made-up store
 built for the recording. Part *N* is the *N*th feature in `FEATURE_ORDER` and opens that feature page, right under the
 hero; the 40-second trailer plays in the index's How it works. Each video has an English and a Vietnamese cut, the same
 picture with its own voice-over and **subtitles burnt into the picture**.
@@ -331,12 +331,12 @@ How they are embedded, and why:
 
 They are built in the extension repo, which keeps the narration, the tools and the 1080p masters for YouTube. What
 lands here is the web cut: 1280×720, H.264 + AAC, ~300 kbps, faststart (it plays while still downloading), 2–6 MB
-each, 112 MB in all.
+each, 114 MB in all.
 - **Never rename or re-encode** a file: the names match the YouTube uploads. To replace a video, copy its three files
   over the old ones under the same name; if its length changed, update `length` in `features-en.js` (one value for
   both languages — the two cuts are the same length):
   `ffprobe -v error -show_entries format=duration -of csv=p=0 videos/en/<file>.mp4`
-- **No Git LFS** (GitHub Pages doesn't serve LFS files) and no file near GitHub's 100 MB limit. The full 23:48 demo
+- **No Git LFS** (GitHub Pages doesn't serve LFS files) and no file near GitHub's 100 MB limit. The full 23:55 demo
   (196 MB) is for YouTube; once it has a URL, link it through a `youtube-nocookie.com` facade (thumbnail first, the
   iframe only on a click) — not done yet.
 - `demo-videos/` is where a handoff from the extension repo lands (5.5 GB with its tools and masters); it is
