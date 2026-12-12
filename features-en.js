@@ -604,7 +604,7 @@ var FEATURES_EN = {
     tab: 'tabRecord',
     card: 'csvRunCard',   // the hero opens the CSV card itself (demo.js ?card=)
     tabLabel: 'Record & Play tab',
-    video: { file: 'pocket-qa-05-data-driven-runs-from-a-csv-file', title: 'Data-driven runs from a CSV file', length: '1:52' },
+    video: { file: 'pocket-qa-05-data-driven-runs-from-a-csv-file', title: 'Data-driven runs from a CSV file', length: '2:06' },
     points: [
       'The first row names the variables: a column <code>email</code> becomes <code>${email}</code>, no mapping step.',
       'A row’s columns override saved variables of the same name, for that row only.',

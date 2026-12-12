@@ -12,44 +12,50 @@ Instead of one customer, let's try three, with different shipping options.
 00:00:09.967 --> 00:00:13.879
 First, edit the shipping step so it uses ${shipping},
 
-00:00:22.200 --> 00:00:26.064
+00:00:22.100 --> 00:00:25.964
 and let the Assert take the text it expects from ${expect}.
 
-00:00:34.800 --> 00:00:36.383
+00:00:34.633 --> 00:00:36.217
 Here is the data file.
 
-00:00:36.383 --> 00:00:41.367
+00:00:36.217 --> 00:00:41.200
 Its first line names the variables: customer, shipping and expect.
 
-00:00:41.367 --> 00:00:49.033
+00:00:41.200 --> 00:00:48.872
 Each line after it is one run: Bao Tran with standard shipping, Chris Vo with express, and Dana Le with express too.
 
-00:00:49.033 --> 00:00:56.137
+00:00:48.900 --> 00:00:56.003
 Dana Le's line expects free shipping on purpose, which the shop doesn't offer, so we can see what a failed row looks like.
 
-00:00:57.300 --> 00:01:01.293
+00:00:57.100 --> 00:01:01.093
 In the CSV Run card, choose Buy a book and upload the file.
 
-00:01:01.293 --> 00:01:04.113
+00:01:01.093 --> 00:01:03.913
 Pocket QA previews the rows it will run.
 
-00:01:09.033 --> 00:01:14.478
+00:01:08.900 --> 00:01:14.333
 Pick the result format, an HTML report here, and click Start CSV Run.
 
-00:01:14.500 --> 00:01:16.482
+00:01:14.333 --> 00:01:16.315
 Each row is a run of its own.
 
-00:01:16.482 --> 00:01:21.823
+00:01:16.315 --> 00:01:21.657
 The page panel shows which row is playing, and the popup counts passes and failures.
 
-00:01:28.100 --> 00:01:35.073
+00:01:27.967 --> 00:01:34.933
 All three rows done: two passed, and the third is marked failed, because the page never mentions free shipping.
 
-00:01:35.100 --> 00:01:37.162
-Download the result and open it.
+00:01:34.933 --> 00:01:41.506
+Download the result and open it: a report page with the pass rate and the failures counted by step.
 
-00:01:37.162 --> 00:01:43.241
-Every row has its data, its verdict, and the step that failed with the reason, ready to share with the team.
+00:01:43.700 --> 00:01:45.973
+Below, every row with its verdict.
 
-00:01:46.867 --> 00:01:51.040
+00:01:45.973 --> 00:01:53.667
+Click Failed to keep only Dana Le's row, then open it: the step that failed, the text it expected and what the page showed.
+
+00:01:53.667 --> 00:02:00.111
+Light or dark, search and filters built in, and it's all one file, ready to share with the team.
+
+00:02:00.167 --> 00:02:04.340
 Next, the capture and image tools, for clearer bug reports.

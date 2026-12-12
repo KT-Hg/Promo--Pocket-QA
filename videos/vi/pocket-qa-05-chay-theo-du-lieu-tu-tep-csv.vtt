@@ -12,44 +12,50 @@ Thay vì một khách hàng, giờ mình muốn thử ba khách hàng, với cá
 00:00:09.967 --> 00:00:13.448
 Trước tiên, sửa bước chọn giao hàng để nó dùng ${shipping},
 
-00:00:22.200 --> 00:00:25.492
+00:00:22.100 --> 00:00:25.392
 và cho bước Assert lấy chữ cần kiểm tra từ ${expect}.
 
-00:00:34.800 --> 00:00:36.276
+00:00:34.633 --> 00:00:36.110
 Đây là tệp dữ liệu.
 
-00:00:36.276 --> 00:00:40.212
+00:00:36.110 --> 00:00:40.046
 Dòng đầu tiên là tên biến: customer, shipping và expect.
 
-00:00:41.367 --> 00:00:47.861
+00:00:41.200 --> 00:00:47.694
 Mỗi dòng sau đó là một lượt chạy: Bao Tran giao hàng thường, Chris Vo giao hàng nhanh, và Dana Le cũng giao nhanh.
 
-00:00:49.033 --> 00:00:55.428
+00:00:48.900 --> 00:00:55.294
 Riêng dòng của Dana Le cố tình mong chữ free shipping, thứ mà trang không hề có, để xem một dòng không đạt trông ra sao.
 
-00:00:57.300 --> 00:01:01.170
+00:00:57.100 --> 00:01:00.970
 Trong thẻ CSV Run, chọn kịch bản Buy a book và tải tệp lên.
 
-00:01:01.170 --> 00:01:03.763
+00:01:00.970 --> 00:01:03.563
 Pocket QA cho xem trước các dòng sẽ chạy.
 
-00:01:09.033 --> 00:01:14.282
+00:01:08.900 --> 00:01:14.148
 Chọn định dạng kết quả, ở đây là báo cáo HTML, rồi bấm Start CSV Run.
 
-00:01:14.500 --> 00:01:16.384
+00:01:14.333 --> 00:01:16.217
 Mỗi dòng là một lượt chạy riêng.
 
-00:01:16.384 --> 00:01:20.911
+00:01:16.217 --> 00:01:20.744
 Bảng trên trang cho biết đang ở dòng nào, còn popup đếm số dòng đạt và không đạt.
 
-00:01:28.100 --> 00:01:34.105
+00:01:27.967 --> 00:01:33.972
 Xong ba dòng: hai dòng đạt, còn dòng thứ ba bị đánh dấu Failed, vì trang không hề nhắc tới free shipping.
 
-00:01:35.100 --> 00:01:37.020
-Tải kết quả về và mở ra.
+00:01:34.933 --> 00:01:40.372
+Tải kết quả về và mở ra: một trang báo cáo, có tỉ lệ đạt và số lỗi đếm theo từng bước.
 
-00:01:37.020 --> 00:01:42.349
-Mỗi dòng có dữ liệu, kết luận, và bước bị lỗi kèm lý do, gửi ngay cho cả nhóm được.
+00:01:43.700 --> 00:01:46.231
+Bên dưới là từng dòng với kết luận của nó.
 
-00:01:46.867 --> 00:01:51.117
+00:01:46.231 --> 00:01:52.576
+Bấm Failed để chỉ giữ dòng của Dana Le, rồi mở ra: bước bị lỗi, chữ cần có và chữ trang thật sự hiện.
+
+00:01:53.667 --> 00:02:00.145
+Giao diện sáng hay tối, ô tìm kiếm và bộ lọc đều có sẵn, và tất cả nằm trong một tệp, gửi ngay cho cả nhóm được.
+
+00:02:00.167 --> 00:02:04.417
 Phần tiếp theo là bộ công cụ chụp và chỉnh ảnh, để báo lỗi rõ ràng hơn.
